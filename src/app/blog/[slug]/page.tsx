@@ -2,7 +2,12 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPostBySlug, getRelatedPosts, getAllSlugs } from "@/data/blog-posts";
+import {
+  getPostBySlug,
+  getRelatedPosts,
+  getAllSlugs,
+  unlinkUnpublished,
+} from "@/data/blog-posts";
 import { BlogContent } from "@/components/BlogContent";
 import type { Metadata } from "next";
 
@@ -31,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "pt_BR",
       type: "article",
       publishedTime: post.date || undefined,
-      modifiedTime: post.date || undefined,
+      modifiedTime: post.updated || post.date || undefined,
     },
     twitter: {
       card: "summary_large_image",
@@ -56,7 +61,8 @@ export default async function BlogPost({ params }: Props) {
     headline: post.h1,
     description: post.metaDescription,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
+    image: `https://www.salesorbius.com/blog/${post.slug}/opengraph-image`,
     inLanguage: "pt-BR",
     author: {
       "@type": "Organization",
@@ -86,6 +92,21 @@ export default async function BlogPost({ params }: Props) {
     },
   };
 
+  const faqJsonLd = post.faq && {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: post.faq.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  };
+
+  // O marcador <!--faq--> define onde as perguntas entram no texto
+  const [contentBeforeFaq, contentAfterFaq] = unlinkUnpublished(
+    post.content,
+  ).split("<!--faq-->");
+
   return (
     <>
       <Navbar />
@@ -94,6 +115,12 @@ export default async function BlogPost({ params }: Props) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        {faqJsonLd && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          />
+        )}
 
         <article className="mx-auto max-w-2xl px-6">
           <Link
@@ -125,12 +152,34 @@ export default async function BlogPost({ params }: Props) {
                 month: "long",
                 year: "numeric",
               })}
+              {post.updated && (
+                <>
+                  {" · Atualizado em "}
+                  {new Date(post.updated).toLocaleDateString("pt-BR", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </>
+              )}
             </p>
           )}
 
           {/* Article content rendered from markdown */}
           <div className="prose prose-lg prose-navy max-w-none">
-            <BlogContent content={post.content} />
+            <BlogContent content={contentBeforeFaq} />
+            {post.faq && (
+              <>
+                <h2>Perguntas frequentes</h2>
+                {post.faq.map(({ question, answer }) => (
+                  <div key={question}>
+                    <h3>{question}</h3>
+                    <p>{answer}</p>
+                  </div>
+                ))}
+              </>
+            )}
+            {contentAfterFaq && <BlogContent content={contentAfterFaq} />}
           </div>
 
           {/* CTA */}

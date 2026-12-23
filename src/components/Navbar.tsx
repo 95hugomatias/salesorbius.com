@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "#sobre", label: "Sobre" },
-  { href: "#como-funciona", label: "Como funciona" },
-  { href: "#diagnostico", label: "Diagnóstico" },
+  { href: "/#sobre", label: "Sobre" },
+  { href: "/#como-funciona", label: "Como funciona" },
+  { href: "/#diagnostico", label: "Diagnóstico" },
   { href: "/blog", label: "Blog" },
 ];
 
@@ -77,30 +78,30 @@ export function Navbar() {
     >
       <div className="mx-auto max-w-6xl px-6 flex items-center justify-between h-20 md:h-24">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2.5 text-white">
+        <Link href="/" className="flex items-center gap-2.5 text-white">
           <OrbitalMark size={32} />
           <span className="text-sm font-bold tracking-[0.22em] uppercase">
             Salesorbius
           </span>
-        </a>
+        </Link>
 
         {/* Desktop nav */}
         <div className="hidden md:flex items-center gap-10">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-white/70 text-sm font-medium hover:text-white transition-colors duration-300"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#formulario"
+          <Link
+            href="/#formulario"
             className="text-white text-sm font-semibold bg-[#E05718] hover:bg-[#c44d14] px-7 py-3 rounded-full transition-all duration-300"
           >
             Agendar Diagnóstico Gratuito
-          </a>
+          </Link>
         </div>
 
         {/* Mobile toggle */}
@@ -130,22 +131,22 @@ export function Navbar() {
       {menuOpen && (
         <div className="md:hidden bg-navy/95 backdrop-blur-md border-t border-white/10 px-6 pb-8 pt-6 flex flex-col gap-5">
           {links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
               className="text-white/70 text-sm font-medium hover:text-white transition-colors"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#formulario"
+          <Link
+            href="/#formulario"
             onClick={() => setMenuOpen(false)}
             className="text-white text-sm font-semibold bg-[#E05718] hover:bg-[#c44d14] px-7 py-3 rounded-full text-center transition-all duration-300"
           >
             Agendar Diagnóstico Gratuito
-          </a>
+          </Link>
         </div>
       )}
     </nav>

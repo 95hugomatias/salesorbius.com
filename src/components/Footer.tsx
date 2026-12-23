@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 function OrbitalMark({ size = 26 }: { size?: number }) {
   const r = size / 2;
   const rx = r * 0.85;
@@ -62,8 +64,8 @@ export function Footer() {
   return (
     <footer className="bg-navy py-20">
       <div className="mx-auto max-w-6xl px-6 text-center">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="inline-flex items-center gap-2.5 mb-4"
         >
           <OrbitalMark size={26} />
@@ -71,7 +73,7 @@ export function Footer() {
           <span className="text-white text-sm font-bold tracking-[0.25em] uppercase">
             Salesorbius
           </span>
-        </a>
+        </Link>
 
         <p className="text-white/45 text-sm font-medium mb-8">
           Processo Comercial para Indústrias B2B

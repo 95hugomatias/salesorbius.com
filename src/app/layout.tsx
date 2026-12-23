@@ -9,6 +9,7 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.salesorbius.com"),
   title: "Salesorbius | Processo Comercial para Indústrias B2B",
   description:
     "A Salesorbius ajuda indústrias B2B a vender todo mês com previsibilidade. Processo comercial estruturado, da prospecção ao fechamento, sem depender de indicação ou vendedor-estrela.",

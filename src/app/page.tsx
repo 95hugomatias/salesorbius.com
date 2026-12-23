@@ -8,6 +8,7 @@ import { Metodo } from "@/components/Metodo";
 import { QuemSomos } from "@/components/QuemSomos";
 import { DiagnosticoCTA } from "@/components/DiagnosticoCTA";
 import { Formulario } from "@/components/Formulario";
+import { ArtigosHome } from "@/components/ArtigosHome";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
         <QuemSomos />
         <DiagnosticoCTA />
         <Formulario />
+        <ArtigosHome />
       </main>
       <Footer />
     </>

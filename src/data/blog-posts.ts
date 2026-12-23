@@ -35,7 +35,7 @@ export const blogPosts: BlogPost[] = [
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: true,
-    internalLinks: ["funil-vendas-industrial", "equipe-comercial-industria", "metricas-gestao-comercial-industria", "crm-ferramentas-industrias", "outbound-industrial", "cold-call-industrias", "email-frio-b2b-industrial", "cadencia-prospeccao-b2b", "linkedin-vendas-industria", "prospeccao-ativa-vs-indicacao", "icp-industria", "feiras-industriais-funil", "marketing-digital-industrias"],
+    internalLinks: ["funil-vendas-industrial", "equipe-comercial-industria", "metricas-gestao-comercial-industria", "crm-ferramentas-industrias", "outbound-industrial", "cold-call-industrias", "email-prospeccao-b2b", "cadencia-prospeccao-b2b", "linkedin-vendas-industria", "prospeccao-ativa-b2b", "icp-industria", "feiras-industriais-funil", "marketing-digital-industrias"],
     date: "2026-03-26",
     updated: "2026-12-23",
     published: true,
@@ -82,7 +82,7 @@ Na prospecção ativa, sua empresa escolhe com quem quer falar e faz o primeiro 
 
 Uma não substitui a outra. O pedido de cotação que chega sozinho precisa de resposta rápida, porque o comprador provavelmente chamou outros fornecedores. A ativa serve para entrar em contas que nunca ouviram falar de você, abrir uma região nova ou reduzir a dependência de poucos clientes.
 
-Se hoje tudo vem de indicação, comece pela ativa: ela depende só da sua equipe. Para a parte passiva, veja como funciona o [marketing digital para indústrias](/blog/marketing-digital-industrias).
+Se hoje tudo vem de indicação, comece pela ativa: ela depende só da sua equipe. O artigo sobre [prospecção ativa B2B sem indicação](/blog/prospeccao-ativa-b2b) traz um plano de quatro semanas. Para a parte passiva, veja como funciona o [marketing digital para indústrias](/blog/marketing-digital-industrias).
 
 ## Como prospectar clientes B2B na indústria
 
@@ -99,7 +99,7 @@ Antes de prospectar qualquer empresa, você precisa saber exatamente quem é seu
 - **Dor principal** — O que faz essa empresa precisar do que você vende?
 - **Gatilho de compra** — Expansão, troca de fornecedor, nova linha de produção?
 
-Quanto mais específico o ICP, menor o desperdício de tempo e maior a taxa de conversão.
+Quanto mais específico o ICP, menor o desperdício de tempo e maior a taxa de conversão. Veja um exemplo preenchido em [como definir o ICP na indústria](/blog/icp-industria).
 
 ### Passo 2: Monte a lista de empresas
 
@@ -111,7 +111,7 @@ Com o perfil definido, procure as empresas que se encaixam nele. Boas fontes par
 - **Lista de expositores de feiras** — costuma ficar no site do evento
 - **LinkedIn** — para achar o nome e o cargo de quem decide
 
-Para cada empresa, anote pelo menos dois contatos, por exemplo compras e engenharia. Se um não responder, você ainda tem outra porta de entrada. E prefira uma lista curta e conferida: telefone errado e contato que já saiu da empresa consomem o tempo que era para conversar.
+Para cada empresa, anote pelo menos dois contatos, por exemplo compras e engenharia. Se um não responder, você ainda tem outra porta de entrada. E prefira uma lista curta e conferida: telefone errado e contato que já saiu da empresa consomem o tempo que era para conversar. O roteiro completo está em [como montar uma lista de empresas para prospectar](/blog/lista-empresas-prospeccao).
 
 ### Passo 3: Escolha seus canais de prospecção
 
@@ -144,6 +144,8 @@ Use o telefone para:
 - Follow-up após emails sem resposta
 - Primeiro contato com empresas menores
 - Qualificação rápida de interesse
+
+Veja o [roteiro de cold call para indústria](/blog/cold-call-industrias), da recepção ao próximo passo.
 
 #### Feiras e eventos
 
@@ -193,6 +195,8 @@ O que funciona:
 >
 > *Faz sentido trocarmos 15 minutos esta semana?*
 
+Há outros [modelos de email de prospecção B2B](/blog/email-prospeccao-b2b), separados para compras e engenharia.
+
 ### Passo 7: Meça e otimize
 
 Sem métricas, você não sabe o que está funcionando. Os KPIs essenciais:
@@ -229,6 +233,8 @@ Para adaptar à sua indústria:
 - Respondeu? Pare a cadência e siga a conversa por onde a pessoa respondeu
 - Terminou sem resposta? Tire da fila e tente de novo em 90 dias, com outro gancho
 - Personalize pelo menos o primeiro e o último email
+
+Para copiar as mensagens completas e adaptar por tipo de venda, use o [modelo de cadência de prospecção B2B](/blog/cadencia-prospeccao-b2b).
 
 ## Quem deve fazer a prospecção?
 
@@ -303,49 +309,399 @@ Com a prospecção rodando, estes artigos cobrem o que vem depois:
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "cold-call-industrias", "email-frio-b2b-industrial", "crm-ferramentas-industrias"],
+    internalLinks: ["prospeccao-b2b-industrias", "cold-call-industrias", "email-prospeccao-b2b", "crm-ferramentas-industrias"],
     date: "",
     published: false,
     content: "",
   },
   {
     slug: "cold-call-industrias",
-    titleTag: "Cold Call para Indústrias: Script e Boas Práticas [2026]",
-    metaDescription: "Scripts prontos de cold call para vender para indústrias B2B. Técnicas de abordagem, objeções e exemplos reais.",
-    h1: "Cold Call para Indústrias: Script e Boas Práticas",
+    titleTag: "Cold Call B2B: Roteiro para Falar com Compras na Indústria",
+    metaDescription: "Roteiro de cold call B2B para indústria: como passar da recepção, o que perguntar ao comprador, respostas para objeções e como marcar o próximo passo.",
+    h1: "Cold Call para Indústria: Roteiro para Passar da Recepção e Falar com Compras",
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "email-frio-b2b-industrial", "linkedin-vendas-industria"],
-    date: "",
-    published: false,
-    content: "",
+    internalLinks: ["prospeccao-b2b-industrias", "cadencia-prospeccao-b2b", "lista-empresas-prospeccao", "email-prospeccao-b2b"],
+    date: "2026-12-23",
+    published: true,
+    content: `"Pode mandar um email para o compras." Quem já ligou para uma fábrica conhece essa frase. Muitos vendedores agradecem, mandam o email e nunca mais falam com ninguém.
+
+O telefone continua útil na indústria porque a conversa ao vivo mostra em minutos o que uma troca de emails leva semanas para revelar: quem decide, quem fornece hoje e se existe algum problema aberto. O roteiro abaixo vai da recepção até o próximo passo.
+
+## Antes de ligar
+
+Três minutos de pesquisa por empresa bastam. Tenha na frente:
+
+- O que a fábrica produz e onde o seu item entraria
+- O nome do comprador ou, pelo menos, o cargo
+- Um motivo para ligar para aquela empresa, e não para qualquer outra
+- A pergunta principal da ligação
+- O próximo passo que você vai propor
+
+O objetivo da primeira ligação não é vender. É descobrir se vale uma segunda conversa e deixá-la marcada.
+
+## Como passar da recepção
+
+Quem atende não está ali para atrapalhar. Está filtrando ligação sem dono. Fale com clareza, diga quem é e peça ajuda.
+
+**Quando você tem o nome:**
+
+> Bom dia, aqui é o [seu nome], da [empresa]. A [nome do comprador] está, por favor?
+
+**Quando você só tem o cargo:**
+
+> Bom dia, aqui é o [seu nome], da [empresa]. Fabricamos embalagem para alimentos e preciso falar com quem compra esse item aí. Quem seria a pessoa?
+
+**Quando perguntam do que se trata:**
+
+> É sobre a embalagem dos sachês. Queria entender como vocês compram hoje e ver se faz sentido uma conversa.
+
+**Quando pedem para mandar email:**
+
+> Mando, sim. Para não cair na caixa errada, qual é o nome de quem recebe? E qual o melhor horário para eu ligar e confirmar com essa pessoa?
+
+Não diga que é retorno de ligação nem finja conhecer o comprador. A mentira aparece na primeira pergunta e fecha a porta.
+
+## Roteiro da conversa com compras
+
+### 1. Abertura
+
+> [Nome], aqui é o [seu nome], da [empresa]. Você não estava esperando minha ligação. Posso explicar em meio minuto por que liguei?
+
+Se a pessoa disser que não pode, pergunte o melhor horário e ligue nele.
+
+### 2. Motivo
+
+> Fabricamos embalagem flexível para indústria de alimentos. Vi que vocês lançaram uma linha em sachê e queria entender como está o fornecimento desse item.
+
+### 3. Perguntas
+
+Escolha duas ou três. Mais do que isso vira interrogatório.
+
+- Hoje vocês trabalham com um fornecedor ou mais de um para esse item?
+- O que mais atrapalha: prazo, qualidade ou lote mínimo?
+- Quando vocês avaliam um fornecedor novo, por onde começa?
+- Quem mais participa dessa decisão?
+
+Depois de perguntar, espere. O silêncio incomoda mais você do que quem está pensando.
+
+### 4. Próximo passo
+
+> Pelo que você contou, o problema é o prazo em lote pequeno. Posso olhar a especificação de um item e voltar com preço e prazo na quinta, às 10h. Fica bom?
+
+Proponha dia e hora. "Vamos nos falando" não é próximo passo.
+
+## Respostas para as objeções mais comuns
+
+| O comprador diz | Você pode responder |
+|-----------------|---------------------|
+| "Já temos fornecedor." | "Imaginei. Vocês têm um segundo para quando ele atrasa ou está tudo com um só?" |
+| "Me manda um email." | "Mando hoje. Para eu não mandar um catálogo inteiro, qual item faz mais sentido?" |
+| "Está sem demanda agora." | "Entendi. Em que época do ano vocês costumam rever isso? Posso ligar um pouco antes." |
+| "Qual o preço?" | "Depende da medida e do volume. Se você me passar um item que já compra, volto com um número comparável." |
+| "Não tenho interesse." | "Tudo bem. Só para eu não insistir à toa: é porque já está bem atendido ou porque vocês não usam esse item?" |
+
+Se depois disso a pessoa mantiver o não, agradeça e encerre. Pediu para não ligar mais, registre e respeite.
+
+## Quando ligar para falar com a área técnica
+
+Em item especificado, o comprador muitas vezes não consegue trocar de fornecedor sozinho. Se ele disser que "quem define é a engenharia", peça o nome e ligue citando a conversa:
+
+> [Nome], falei com a [compradora] sobre a embalagem dos sachês e ela me disse que a especificação passa por você. O que um material precisa ter para ser testado aí?
+
+Com a engenharia, deixe o preço de lado e fale de aplicação, tolerância, teste e amostra.
+
+## Caixa postal e ligação não atendida
+
+Não deixe recado longo. Desligue, tente em outro horário e mande um email curto dizendo que ligou. Varie entre manhã e tarde. Troca de turno, almoço e fechamento de mês são ruins em muitas fábricas, e cada uma tem sua rotina, então anote quando a pessoa atende.
+
+## O que anotar
+
+Logo depois da ligação, registre com quem falou, quem fornece hoje, qual problema apareceu, quem mais decide e a data do próximo passo. Um [CRM](/blog/crm-ferramentas-industrias) facilita, mas o hábito importa mais do que a ferramenta.
+
+Uma vez por semana, ouça ou releia algumas conversas e veja onde elas param. Se é na recepção, faltam nomes na [lista de empresas](/blog/lista-empresas-prospeccao). Se é logo na abertura, o motivo está genérico. Se a conversa vai bem e nada é marcado, falta propor o próximo passo.
+
+## A ligação dentro da sequência
+
+A ligação funciona melhor combinada com outros canais. No modelo de [cadência de prospecção B2B](/blog/cadencia-prospeccao-b2b), ela aparece depois de alguns emails, mas pode vir antes se o comprador do seu setor atende bem o telefone. O processo inteiro está no guia de [prospecção B2B para indústrias](/blog/prospeccao-b2b-industrias).
+
+---
+
+*Quer um roteiro de ligação feito para o comprador do seu setor? [Agende um diagnóstico gratuito](/#formulario).*`,
   },
   {
-    slug: "email-frio-b2b-industrial",
-    titleTag: "Email Frio B2B Industrial: Como Fazer Sem Ser Spam",
-    metaDescription: "Modelos de email frio para prospecção B2B industrial. Como escrever, quando enviar e o que evitar para não cair no spam.",
-    h1: "Email Frio B2B Industrial: Como Fazer Sem Ser Spam",
+    slug: "email-prospeccao-b2b",
+    titleTag: "Email de Prospecção B2B: Modelos para Compras e Engenharia",
+    metaDescription: "Modelos de email de prospecção B2B para indústria, separados para compras e engenharia, com assunto, pergunta final e cuidados para não cair no spam.",
+    h1: "Email de Prospecção B2B: Modelos para Comprador e Engenharia",
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "cold-call-industrias", "cadencia-prospeccao-b2b"],
-    date: "",
-    published: false,
-    content: "",
+    internalLinks: ["prospeccao-b2b-industrias", "cadencia-prospeccao-b2b", "cold-call-industrias", "lista-empresas-prospeccao"],
+    date: "2026-12-23",
+    published: true,
+    content: `"Somos uma empresa com 30 anos de tradição, comprometida com a qualidade." O comprador recebe esse email todo dia, de fornecedores diferentes, e apaga todos do mesmo jeito.
+
+Um email de prospecção não precisa contar a história da empresa. Precisa mostrar que você sabe o que aquela fábrica faz e terminar com uma pergunta fácil de responder. Seguem modelos separados por quem vai ler, porque compras e engenharia não se interessam pela mesma coisa.
+
+## O que um bom email de prospecção tem
+
+- **Assunto** que parece escrito por uma pessoa: "embalagem da linha de sachês", e não "Soluções em embalagens"
+- **Primeira linha** sobre a empresa de quem lê
+- **Um problema** que você resolve, só um
+- **Uma pergunta** que dá para responder em uma linha
+- **Assinatura** com nome, empresa, telefone e site
+
+Tudo isso em até cinco ou seis linhas, sem anexo. O catálogo entra depois, quando alguém pedir.
+
+## Modelos para compras
+
+O comprador pensa em preço, prazo, risco de parar a produção e trabalho para cadastrar um fornecedor novo. Todos os exemplos são ilustrativos. Troque o que está entre colchetes.
+
+### Primeiro contato
+
+> Assunto: embalagem da linha de sachês
+>
+> Olá, [Nome]. Vi que a [empresa] lançou molhos em sachê. Fabricamos embalagem flexível em [cidade], para indústrias de alimentos.
+>
+> A compra desse item passa por você?
+>
+> [Assinatura]
+
+### Segundo fornecedor
+
+> Assunto: segundo fornecedor de embalagem
+>
+> [Nome], quando a embalagem vem de um fornecedor só, qualquer atraso dele faz o envase de vocês parar.
+>
+> Hoje vocês têm uma segunda opção homologada para esse item?
+
+### Cotação comparável
+
+> Assunto: um item para comparar
+>
+> [Nome], se você me passar a especificação de um item que já compra, devolvo preço e prazo para você comparar com o atual. Sem compromisso de cadastro agora.
+>
+> Qual item faria sentido testar primeiro?
+
+### Orçamento que não fechou
+
+> Assunto: orçamento de [mês]
+>
+> [Nome], em [mês] fizemos um orçamento de [item] para vocês e ele não avançou. Ainda compram esse item?
+>
+> Se o que pesou foi [preço ou prazo], posso refazer com a condição de hoje.
+
+## Modelos para engenharia e produção
+
+Quem é da área técnica quer saber se funciona. Preço e condição comercial atrapalham aqui. Fale de aplicação, falha, teste e especificação.
+
+### Problema de processo
+
+> Assunto: selagem em velocidade alta
+>
+> Olá, [Nome]. Em envase de sachê, é comum a selagem falhar quando a máquina ganha velocidade.
+>
+> Isso acontece na linha de vocês? Se sim, em qual filme?
+
+### Teste ou amostra
+
+> Assunto: amostra para teste na linha
+>
+> [Nome], posso enviar uma amostra na medida que vocês usam para um teste na máquina. Você me diz depois o que funcionou e o que não funcionou.
+>
+> O que eu preciso saber para mandar a amostra certa?
+
+### Indicação de compras
+
+> Assunto: conversa com a [compradora]
+>
+> [Nome], falei com a [compradora] sobre a embalagem dos sachês, e ela me disse que a especificação é com você.
+>
+> Quais requisitos um material precisa atender para entrar em teste?
+
+Só use este último se a conversa aconteceu de verdade.
+
+## Modelo de encerramento
+
+> Assunto: encerro por aqui
+>
+> [Nome], não quero encher sua caixa. Vou parar os contatos por enquanto. Posso voltar a falar com você daqui a três meses?
+
+## Antes e depois
+
+**Antes:**
+
+> Prezados, somos líderes em soluções de embalagens com alto padrão de qualidade e atendimento diferenciado. Segue nosso catálogo em anexo. Ficamos à disposição para uma reunião.
+
+**Depois:**
+
+> Olá, [Nome]. Vi que a [empresa] está com uma linha nova de molhos em sachê. Fazemos embalagem flexível para esse tipo de envase. É você quem cuida dessa compra?
+
+O segundo é menor, fala da empresa de quem lê e pede uma resposta de uma palavra.
+
+## Como não cair no spam
+
+Parte do resultado se decide antes do texto:
+
+- Peça ao responsável pelo seu email para configurar SPF, DKIM e DMARC, que provam que a mensagem saiu mesmo da sua empresa
+- Use um domínio separado para prospecção, para proteger o email dos orçamentos e das notas
+- Comece com poucos envios por dia e aumente aos poucos
+- Confira os endereços antes, porque muitos emails devolvidos prejudicam o remetente
+- Evite anexo, imagem grande e vários links no primeiro contato
+- Pare de escrever para quem pedir para sair
+
+Essa última também é questão de lei: email com o nome de uma pessoa é dado pessoal, e a LGPD se aplica. Em caso de dúvida, consulte seu jurídico.
+
+## O que medir
+
+Olhe mais para as respostas do que para as aberturas. A taxa de abertura engana, porque alguns programas de email carregam a mensagem sozinhos, sem ninguém ler.
+
+Se ninguém responde, teste outro assunto e outra primeira linha. Se respondem "não é comigo", o problema está nos cargos da [lista de empresas](/blog/lista-empresas-prospeccao). Se respondem e param, a pergunta seguinte está pedindo demais.
+
+## Um email sozinho faz pouco
+
+Quem não respondeu hoje pode responder a um segundo email ou atender a uma ligação. Coloque estes modelos em uma [cadência de prospecção](/blog/cadencia-prospeccao-b2b) com [telefone](/blog/cold-call-industrias) e LinkedIn. Para ver como tudo se encaixa, leia o guia de [prospecção B2B para indústrias](/blog/prospeccao-b2b-industrias).
+
+---
+
+*Quer emails escritos para os compradores do seu setor? [Agende um diagnóstico gratuito](/#formulario).*`,
   },
   {
     slug: "cadencia-prospeccao-b2b",
-    titleTag: "Cadência de Prospecção B2B Industrial: Como Criar a Sua",
-    metaDescription: "Monte uma cadência de prospecção B2B multicanal para indústrias. Email, LinkedIn, telefone e follow-up com exemplos.",
-    h1: "Como Criar uma Cadência de Prospecção B2B Industrial",
+    titleTag: "Cadência de Prospecção B2B: Modelo para Vender à Indústria",
+    metaDescription: "Modelo de cadência de prospecção B2B de 21 dias para vender à indústria, com emails, mensagens de LinkedIn, ligação e como adaptar ao que você vende.",
+    h1: "Cadência de Prospecção B2B: Modelo para Vender à Indústria",
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "email-frio-b2b-industrial", "linkedin-vendas-industria", "crm-ferramentas-industrias"],
-    date: "",
-    published: false,
-    content: "",
+    internalLinks: ["prospeccao-b2b-industrias", "lista-empresas-prospeccao", "cold-call-industrias", "email-prospeccao-b2b", "crm-ferramentas-industrias"],
+    date: "2026-12-23",
+    published: true,
+    content: `O vendedor manda um email para uma fábrica, não recebe resposta e passa para a próxima da lista. Um mês depois, ninguém lembra que aquela empresa existe. Na maior parte das vezes, ela não disse não. Só não estava olhando naquele dia.
+
+A cadência existe para isso: definir antes quantas vezes você vai tentar, por onde e com qual assunto. Abaixo está um modelo pronto para copiar, com as mensagens e as adaptações para cada tipo de venda industrial.
+
+## O que é uma cadência de prospecção
+
+É uma sequência planejada de contatos com a mesma empresa. Cada contato tem dia, canal, assunto e uma pergunta. A sequência tem começo e fim, e o vendedor sabe o que fazer quando acaba.
+
+Ela é uma parte do [processo de prospecção B2B para indústrias](/blog/prospeccao-b2b-industrias). Antes dela vêm a [definição do perfil de cliente](/blog/icp-industria) e a [lista de empresas](/blog/lista-empresas-prospeccao). Sem as duas, a cadência só organiza o contato com a empresa errada.
+
+## Modelo de cadência de 21 dias
+
+O exemplo é ilustrativo: uma empresa de usinagem que quer fornecer peças sob desenho para fabricantes de máquinas agrícolas. O contato principal é o comprador, e o segundo contato é alguém da engenharia.
+
+| Dia | Canal | Para quem | Objetivo |
+|-----|-------|-----------|----------|
+| 1 | Email | Comprador | Confirmar quem cuida do assunto |
+| 2 | LinkedIn | Comprador | Pedir conexão, sem oferta |
+| 4 | Email | Comprador | Levantar um problema comum |
+| 7 | LinkedIn | Engenharia | Abrir a segunda porta |
+| 10 | Email | Comprador | Propor um próximo passo pequeno |
+| 14 | Telefone | Comprador | Conversar ao vivo |
+| 21 | Email | Comprador | Encerrar e pedir licença para voltar |
+
+### Dia 1, email
+
+> Assunto: peças usinadas para a linha de plantadeiras
+>
+> Olá, [Nome]. Fazemos peças usinadas sob desenho e vi que vocês fabricam plantadeiras em [cidade]. A compra desse tipo de item passa por você ou por outra pessoa?
+
+A pergunta é fácil de responder e já corrige a lista se o contato estiver errado.
+
+### Dia 2, LinkedIn
+
+> Olá, [Nome]. Trabalho com usinagem para fabricantes de máquinas e acompanho o setor. Gostaria de me conectar.
+
+### Dia 4, email
+
+> Assunto: lote pequeno no meio da safra
+>
+> [Nome], uma situação que costuma aparecer em máquina agrícola é precisar de lote pequeno com urgência, quando o fornecedor principal está com a fábrica cheia. Como vocês resolvem isso hoje?
+
+### Dia 7, LinkedIn para a engenharia
+
+> Olá, [Nome]. Estou falando com a área de compras sobre peças usinadas. Do lado técnico, existe algum item que dá retrabalho ou atraso com frequência?
+
+### Dia 10, email
+
+> Assunto: cotação de um item
+>
+> [Nome], uma forma simples de testar: você me manda o desenho de um item que já compra e eu devolvo preço e prazo para comparar. Pode ser?
+
+### Dia 14, telefone
+
+> [Nome], aqui é [seu nome], da [empresa]. Escrevi sobre peças usinadas e queria entender uma coisa: hoje vocês têm um segundo fornecedor para esses itens ou está tudo concentrado em um?
+
+O roteiro completo da ligação, com a passagem pela recepção, está no artigo sobre [cold call para indústria](/blog/cold-call-industrias).
+
+### Dia 21, email
+
+> Assunto: encerro por aqui
+>
+> [Nome], não quero insistir fora de hora. Vou parar os contatos e, se fizer sentido, volto daqui a três meses. Se o assunto aparecer antes, é só responder este email.
+
+## Como adaptar ao que você vende
+
+Os 21 dias são um ponto de partida, não uma regra.
+
+| Situação | O que mudar |
+|----------|-------------|
+| Item de reposição ou consumo | Encurte para cerca de duas semanas e ligue já na primeira |
+| Máquina ou projeto de valor alto | Espace mais os contatos e envolva engenharia e produção desde o início |
+| Empresa pequena, em que o dono compra | Comece pelo telefone |
+| Cliente inativo ou orçamento perdido | Pule a apresentação e cite o histórico na primeira linha |
+| Contato feito em feira | Comece em até dois dias, lembrando a conversa no estande |
+
+## O que fazer em cada desfecho
+
+**Respondeu com interesse.** Pare a sequência na hora e marque a conversa. Uma mensagem automática depois de uma resposta mostra que ninguém está lendo.
+
+**Respondeu "agora não".** Pergunte quando faz sentido voltar e registre a data. Esse contato vale mais do que uma empresa nova na lista.
+
+**Indicou outra pessoa.** Recomece com ela citando quem indicou.
+
+**Pediu para não ser contatado.** Retire da lista e marque no CRM, para que outro vendedor não ligue no mês seguinte.
+
+**Não respondeu.** Tire da fila e tente de novo em cerca de 90 dias, com outro assunto.
+
+## Quantas empresas colocar por semana
+
+A conta começa no tempo do vendedor, não na meta. Cada empresa que entra gera sete contatos ao longo de três semanas. Se você coloca 20 empresas novas toda semana, a partir da terceira terá perto de 140 contatos semanais para fazer, quase 30 por dia útil.
+
+Para quem também atende cliente e faz orçamento, é muito. Comece com 5 a 10 empresas por semana, veja se a rotina se mantém por um mês e só então aumente.
+
+## Onde registrar
+
+Uma planilha segura o começo, desde que tenha a data do próximo contato. Quando a quantidade de empresas cresce, um [CRM para indústria](/blog/crm-ferramentas-industrias) passa a avisar o que vence no dia. O essencial é que cada empresa tenha sempre um próximo passo com data.
+
+## Como saber se está funcionando
+
+Acompanhe em qual contato as respostas aparecem. Se quase tudo vem na ligação, antecipe o telefone. Se o primeiro email traz só "não sou eu", a lista está com os cargos errados. Se as pessoas respondem e a conversa não avança, reveja a pergunta que propõe o próximo passo.
+
+Mude uma coisa por vez e espere a sequência terminar antes de concluir. Trocar mensagem, canal e lista na mesma semana não deixa saber o que fez diferença.
+
+<!--faq-->
+
+---
+
+*Quer uma cadência montada para o que a sua indústria vende? [Agende um diagnóstico gratuito](/#formulario).*`,
+    faq: [
+      {
+        question: "Quantos contatos deve ter uma cadência de prospecção B2B?",
+        answer: "O modelo deste artigo usa 7 contatos em 21 dias, alternando email, LinkedIn e telefone. É um ponto de partida: item de reposição pede uma sequência mais curta, e projeto de valor alto pede contatos mais espaçados.",
+      },
+      {
+        question: "O que fazer quando a empresa não responde à cadência?",
+        answer: "Encerre a sequência, tire a empresa da fila e tente de novo em cerca de 90 dias, com outro assunto.",
+      },
+      {
+        question: "Quantas empresas colocar na cadência por semana?",
+        answer: "Para quem também atende cliente e faz orçamento, de 5 a 10 empresas novas por semana é um bom começo. Aumente só depois de manter a rotina por um mês.",
+      },
+    ],
   },
   {
     slug: "linkedin-vendas-industria",
@@ -355,36 +711,316 @@ Com a prospecção rodando, estes artigos cobrem o que vem depois:
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "cadencia-prospeccao-b2b", "prospeccao-ativa-vs-indicacao"],
+    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "cadencia-prospeccao-b2b", "prospeccao-ativa-b2b"],
     date: "",
     published: false,
     content: "",
   },
   {
-    slug: "prospeccao-ativa-vs-indicacao",
-    titleTag: "Prospecção Ativa vs Indicação: O Que Escala na Indústria?",
-    metaDescription: "Compare prospecção ativa e indicação para indústrias B2B. Descubra qual estratégia traz mais previsibilidade de vendas.",
-    h1: "Prospecção Ativa vs Indicação: O Que Escala Mais na Indústria",
+    slug: "prospeccao-ativa-b2b",
+    titleTag: "Prospecção Ativa B2B: Como Abrir Contas sem Indicação",
+    metaDescription: "Prospecção ativa B2B para indústrias que vivem de indicação: como começar em quatro semanas, o que dizer no primeiro contato e o que esperar em 90 dias.",
+    h1: "Prospecção Ativa B2B: Como Abrir Contas Novas sem Indicação",
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "linkedin-vendas-industria", "metricas-gestao-comercial-industria"],
-    date: "",
-    published: false,
-    content: "",
+    internalLinks: ["prospeccao-b2b-industrias", "icp-industria", "cadencia-prospeccao-b2b", "equipe-comercial-industria"],
+    date: "2026-12-23",
+    published: true,
+    content: `Indicação é um ótimo jeito de vender. O cliente chega confiando em você, negocia menos e fecha mais rápido. O problema é que você não escolhe quando ela vem, de qual setor nem de que tamanho.
+
+Prospecção ativa B2B é ir até as empresas que você quer atender, em vez de esperar. Este artigo trata da parte prática para uma indústria que sempre viveu de indicação: como começar, quanto tempo reservar e o que esperar nos primeiros 90 dias.
+
+## O que muda em relação à indicação
+
+| | Indicação | Prospecção ativa |
+|---|---|---|
+| Quem escolhe a empresa | Quem indicou | Você |
+| Confiança no início | Alta | Precisa ser construída |
+| Volume | Fora do seu controle | Depende do tempo dedicado |
+| Setores novos | Raro, porque quem indica conhece gente parecida | Possível, é só escolher a lista |
+| Primeira conversa | "Fulano falou de vocês" | Você precisa de um bom motivo |
+
+Uma não elimina a outra. Continue pedindo indicação aos bons clientes e use a prospecção ativa para o que ela não alcança.
+
+## Quando a prospecção ativa faz sentido
+
+- Poucos clientes concentram a maior parte do faturamento
+- Uma máquina nova abriu capacidade que a carteira atual não ocupa
+- Você quer entrar em outro setor ou outra região
+- As vendas caíram e ninguém sabe dizer de onde virá o próximo pedido
+
+E quando ela pode esperar: se a fábrica já atrasa entregas, trazer cliente novo só aumenta o problema. Resolva a capacidade antes, ou prospecte apenas empresas que compram para daqui a alguns meses.
+
+## Como começar em quatro semanas
+
+### Semana 1: escolha um alvo
+
+Olhe seus melhores clientes e defina um setor e uma região. Um só. O passo a passo está no artigo sobre [ICP na indústria](/blog/icp-industria).
+
+### Semana 2: monte a lista
+
+Junte de 30 a 50 empresas com esse perfil, com o nome de quem compra e de quem usa o item. Inclua os orçamentos perdidos e os clientes inativos. Veja [como montar a lista de empresas](/blog/lista-empresas-prospeccao).
+
+### Semana 3: prepare as mensagens
+
+Escreva os emails e o roteiro da ligação antes de começar. Use os [modelos de email de prospecção](/blog/email-prospeccao-b2b) e o [roteiro de cold call](/blog/cold-call-industrias) como base e troque os exemplos pelo que acontece no seu setor.
+
+### Semana 4: comece com poucas empresas
+
+Coloque de 5 a 10 empresas em uma [cadência de 21 dias](/blog/cadencia-prospeccao-b2b). Nas semanas seguintes, acrescente outras. É melhor manter um ritmo pequeno do que disparar para a lista inteira e não conseguir responder.
+
+## Como abrir conversa sem ninguém ter indicado
+
+Sem o nome de alguém para citar, o motivo do contato precisa vir da própria empresa. Alguns que funcionam na indústria:
+
+- **Mudança visível:** produto novo, ampliação, vaga aberta para operador, filial
+- **Problema do processo:** algo que costuma dar errado naquele tipo de fabricação
+- **Risco de fornecimento:** item comprado de um fornecedor só
+- **Proximidade:** você está a poucos quilômetros e consegue entregar lote menor
+
+Exemplo ilustrativo, de uma empresa de usinagem escrevendo para um fabricante de máquinas:
+
+> Vi que vocês abriram vaga para montador, então imagino que a produção esteja aumentando. As peças usinadas de vocês vêm de um fornecedor só ou já têm um segundo?
+
+A confiança que a indicação daria no primeiro minuto você constrói com coisas pequenas: responder no prazo, mandar uma amostra, cotar um item simples, convidar para conhecer a fábrica.
+
+## Quem faz e em que horário
+
+Se depender de sobrar tempo, não acontece. Reserve um bloco fixo, por exemplo duas manhãs por semana, sem orçamento nem atendimento no meio. Em muitas indústrias quem começa é o próprio dono, que conhece o produto e consegue conversar com qualquer área. O cuidado é registrar tudo, para depois passar a rotina adiante.
+
+Quando houver mais de um vendedor, vale discutir a divisão de funções. O artigo sobre [equipe comercial na indústria](/blog/equipe-comercial-industria) mostra as opções.
+
+## O que esperar em 90 dias
+
+Venda industrial tem ciclo longo, então cobrar pedido no primeiro mês leva a desistir cedo. Acompanhe o que vem antes do pedido:
+
+| Período | O que observar |
+|---------|----------------|
+| Primeiro mês | Contatos feitos conforme o combinado e correção da lista |
+| Segundo mês | Respostas, conversas e visitas marcadas |
+| Terceiro mês | Cotações e amostras em andamento, primeiras propostas |
+
+O primeiro pedido pode sair antes ou depois disso, conforme o que você vende. Um item de reposição anda mais rápido do que uma peça que precisa de homologação. Registre cada oportunidade no [funil de vendas](/blog/funil-vendas-industrial) para enxergar onde ela está.
+
+## Sinais de que é hora de ajustar
+
+**Ninguém responde.** Reveja a lista e o motivo do contato antes de aumentar o volume.
+
+**Respondem, mas não são compradores do seu item.** O perfil está largo demais.
+
+**Pedem cotação e somem.** Falta entender a necessidade antes de mandar preço.
+
+**A rotina parou.** Quase sempre é porque a fábrica encheu. Diminua a quantidade, mas não zere, ou a queda aparece alguns meses depois.
+
+Se quiser ver canais, ferramentas e métricas em detalhe, continue no guia de [prospecção B2B para indústrias](/blog/prospeccao-b2b-industrias).
+
+---
+
+*Quer sair da dependência de indicação? [Agende um diagnóstico gratuito](/#formulario) e veja por onde começar na sua indústria.*`,
+    faq: [
+      {
+        question: "O que é prospecção ativa B2B?",
+        answer: "É ir até as empresas que você quer atender, em vez de esperar que elas cheguem. Sua equipe escolhe a lista e faz o primeiro contato.",
+      },
+      {
+        question: "Prospecção ativa substitui a indicação?",
+        answer: "Não. Continue pedindo indicação aos bons clientes e use a prospecção ativa para entrar em setores, regiões e empresas que a indicação não alcança.",
+      },
+    ],
+  },
+  {
+    slug: "lista-empresas-prospeccao",
+    titleTag: "Lista de Empresas para Prospecção: Como Montar na Indústria",
+    metaDescription: "Como montar uma lista de empresas para prospecção na indústria: onde buscar, como filtrar por CNAE, quais campos preencher e o que conferir antes de ligar.",
+    h1: "Como Montar uma Lista de Empresas para Prospectar na Indústria",
+    category: "Prospecção",
+    cluster: "prospeccao",
+    isPillar: false,
+    internalLinks: ["prospeccao-b2b-industrias", "icp-industria", "cadencia-prospeccao-b2b", "cold-call-industrias"],
+    date: "2026-12-23",
+    published: true,
+    content: `Uma lista ruim faz um bom vendedor parecer ruim. Ele liga para empresa que fechou, fala com quem saiu do cargo há um ano e oferece peça para uma fábrica que nem usa aquele material. No fim da semana, a conclusão é que prospecção não dá resultado.
+
+Montar a lista é um trabalho separado de prospectar, e vale fazer antes. Este é um roteiro para sair do zero com uma lista que dá para usar.
+
+## Comece pelo que já está dentro da empresa
+
+Antes de comprar base ou abrir o LinkedIn, junte o que a sua indústria já tem:
+
+- Orçamentos enviados que não viraram pedido nos últimos dois anos
+- Clientes que pararam de comprar
+- Contatos de feiras que ficaram em cartões e planilhas
+- Pedidos de cotação recusados por falta de capacidade ou de prazo na época
+
+Essas empresas já conhecem você ou já mostraram que compram o que você faz. O financeiro costuma ter a relação de clientes inativos no sistema de notas, e o histórico de orçamentos quase sempre está no email de alguém.
+
+## Descubra o CNAE de quem compra de você
+
+CNAE é o código que identifica a atividade de cada empresa no CNPJ. Pegue seus dez melhores clientes, consulte o CNPJ de cada um no site da Receita Federal e anote a atividade principal. É comum aparecerem dois ou três códigos repetidos, e eles viram o seu filtro.
+
+Se quiser fornecer para um setor novo, a busca de atividades do IBGE mostra o código a partir de uma palavra. Fabricantes de molhos e temperos, por exemplo, ficam no 1095-3/00, e fabricantes de máquinas agrícolas, no 2833-0/00.
+
+Dois cuidados. O código é declarado pela própria empresa e às vezes não reflete o que ela faz hoje. E uma fábrica pode ter a atividade que interessa como secundária, então filtrar só pela principal deixa gente de fora.
+
+## Onde encontrar as empresas
+
+| Fonte | O que você consegue | Limite |
+|-------|---------------------|--------|
+| Dados abertos do CNPJ, da Receita Federal | Empresas por CNAE, cidade e situação cadastral | Arquivos grandes, que exigem alguém que saiba filtrar |
+| Ferramentas pagas de lista | Os mesmos filtros já prontos | Custo, e contatos que podem estar velhos |
+| Sindicatos e associações do setor | Empresas ativas do segmento | Nem todos publicam a relação |
+| Expositores de feiras | Empresas que estão investindo em vender | Pequenos fabricantes ficam de fora |
+| LinkedIn | Nome e cargo de quem trabalha lá | Pouca gente de chão de fábrica atualiza o perfil |
+| Google Maps no distrito industrial | Quem está perto de você | Trabalho manual |
+
+A visita também conta. O vendedor que já vai atender um cliente num distrito industrial pode anotar as fábricas vizinhas e pesquisar depois.
+
+## Quais informações colocar na lista
+
+Uma linha por empresa, com o mínimo para decidir e agir:
+
+| Campo | Para que serve |
+|-------|----------------|
+| Empresa e CNPJ | Evita duplicar e permite conferir se está ativa |
+| Cidade | Frete e roteiro de visita |
+| O que fabrica | Assunto da primeira mensagem |
+| Contato 1, em compras | Quem negocia |
+| Contato 2, área técnica | Quem usa ou especifica |
+| Telefone e email conferidos | Contato que chega |
+| Motivo para estar na lista | Obriga a justificar a escolha |
+| Prioridade | Ordem de contato |
+| Próximo passo e data | Evita que a empresa seja esquecida |
+
+O campo que mais ajuda é o motivo. Se você não consegue escrever em uma frase por que aquela fábrica compraria de você, ela ainda não está pronta para receber contato.
+
+## Como priorizar
+
+Dê prioridade A, B ou C usando o seu [perfil de cliente ideal](/blog/icp-industria):
+
+- **A:** fabrica algo que usa o seu item, tem porte adequado e há um motivo recente, como expansão ou linha nova
+- **B:** tem o perfil, mas sem motivo recente
+- **C:** falta confirmar se usa o que você vende
+
+Comece pelas A. As C voltam para pesquisa e só recebem contato depois de confirmadas.
+
+## Confira antes de ligar
+
+Separe um horário só para isso. Para cada empresa, veja se o CNPJ está ativo, se o site funciona, se ela ainda fabrica o que você imagina e se a pessoa continua no cargo. Uma ligação curta para a recepção confirma quem é o comprador.
+
+Cinquenta empresas conferidas dão mais conversa do que uma planilha com cinco mil linhas que ninguém abriu.
+
+## Comprar lista pronta vale a pena?
+
+Pode ajudar para ter o nome das empresas, que é dado público. O problema está nos contatos: email genérico, telefone do contador e gente que já saiu. Peça uma amostra do seu segmento e teste antes de pagar.
+
+Lembre também que nome, email e telefone de uma pessoa são dados pessoais, e a LGPD vale mesmo no contato profissional. Saiba de onde veio cada contato, use só o necessário e retire quem pedir para sair. Em caso de dúvida, fale com seu jurídico.
+
+## Da lista para o contato
+
+Com as primeiras 30 a 50 empresas prontas, coloque de 5 a 10 por semana em uma [cadência de prospecção](/blog/cadencia-prospeccao-b2b). O que você aprender nas conversas volta para a lista: segmentos que respondem ganham mais empresas, e os que nunca avançam saem.
+
+O passo anterior e os seguintes estão no guia de [prospecção B2B para indústrias](/blog/prospeccao-b2b-industrias).
+
+---
+
+*Quer ajuda para definir e montar a lista da sua indústria? [Agende um diagnóstico gratuito](/#formulario).*`,
   },
   {
     slug: "icp-industria",
-    titleTag: "Como Mapear o ICP na Indústria B2B [Passo a Passo]",
-    metaDescription: "Aprenda a definir o Perfil de Cliente Ideal (ICP) para sua indústria. Critérios, ferramentas e exemplos práticos.",
-    h1: "Como Mapear o ICP (Perfil de Cliente Ideal) na Indústria",
+    titleTag: "ICP na Indústria: Como Escolher Quais Empresas Prospectar",
+    metaDescription: "Veja como definir o ICP B2B da sua indústria a partir da própria carteira, com exemplo preenchido, critérios que eliminam empresas e um jeito de dar nota.",
+    h1: "ICP na Indústria: Como Escolher Quais Empresas Prospectar",
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "outbound-industrial", "feiras-industriais-funil", "funil-vendas-industrial"],
-    date: "",
-    published: false,
-    content: "",
+    internalLinks: ["prospeccao-b2b-industrias", "lista-empresas-prospeccao", "metricas-gestao-comercial-industria", "email-prospeccao-b2b"],
+    date: "2026-12-23",
+    published: true,
+    content: `Pergunte ao comercial de uma indústria para quem ela vende e a resposta costuma ser "para todo mundo que usa o nosso produto". Pode até ser verdade. Só não ajuda a decidir para quem ligar na segunda-feira.
+
+ICP é a sigla em inglês para perfil de cliente ideal. É a descrição do tipo de empresa que compra bem de você: fecha com menos esforço, paga em dia, volta a comprar e deixa margem. Quem não se encaixa ainda pode comprar, mas não é atrás dele que você vai.
+
+## ICP não é o maior cliente
+
+O maior cliente pode ser o que mais aperta preço, mais pede prazo e mais ocupa a fábrica. Se o perfil for tirado dele, a prospecção vai trazer outros iguais.
+
+Também não é o mercado inteiro. "Indústrias de alimentos" é um setor. "Fabricantes de molhos e temperos com envase próprio, a até 300 km da fábrica" é um perfil, porque permite dizer sim ou não olhando para uma empresa.
+
+## Como tirar o ICP da sua carteira
+
+### 1. Liste os clientes dos últimos dois anos
+
+Use o sistema de notas. Para cada um, levante faturamento, margem, frequência de compra, atraso de pagamento e quanto tempo levou da primeira conversa ao primeiro pedido. Se não tiver tudo, comece com margem e frequência.
+
+### 2. Separe os melhores e os piores
+
+Escolha de cinco a dez clientes que você gostaria de repetir e outros cinco que não gostaria. A comparação ensina mais do que olhar só os bons.
+
+### 3. Procure o que se repete
+
+Compare os dois grupos com estas perguntas:
+
+- O que eles fabricam e em qual volume?
+- Que tamanho têm e como é a área de compras?
+- Onde ficam?
+- O que acontecia na empresa quando compraram pela primeira vez?
+- Quem puxou a compra: compras, engenharia, manutenção ou o dono?
+- Por que trocaram de fornecedor?
+
+Se os dados não respondem, ligue para três clientes bons e pergunte por que escolheram você. A resposta nem sempre é a que está no seu folheto.
+
+### 4. Escreva os critérios
+
+Transforme os padrões em critérios que alguém de fora consiga conferir. "Empresa inovadora" ninguém consegue checar. "Lançou produto no último ano", sim.
+
+## Exemplo de ICP preenchido
+
+Exemplo ilustrativo, de um fabricante de embalagens plásticas flexíveis:
+
+| Critério | Definição |
+|----------|-----------|
+| Segmento | Molhos, temperos e condimentos |
+| Processo | Envase próprio e automático |
+| Porte | De 50 a 300 funcionários |
+| Região | Até 300 km da fábrica |
+| Quem decide | Gerente de compras, com aval da produção |
+| Sinal de compra | Produto novo, troca de máquina ou problema com o fornecedor atual |
+| Fora do perfil | Quem terceiriza o envase, ou compra abaixo do lote mínimo |
+
+A última linha é a que mais economiza tempo. Defina o que tira uma empresa da lista: lote mínimo, distância, certificação que você não tem, prazo de pagamento que o caixa não aguenta.
+
+## Como dar nota para cada empresa
+
+Nem todo critério tem o mesmo peso. Um jeito simples é separar em dois grupos:
+
+**Eliminatórios.** Se não atender, a empresa sai. No exemplo, envase próprio e lote mínimo.
+
+**Classificatórios.** Cada um vale um ponto: região, porte, sinal de compra recente e contato já identificado. Quem soma três ou quatro recebe contato primeiro.
+
+Com isso, duas pessoas olhando para a mesma empresa chegam à mesma conclusão. Hoje, provavelmente, cada vendedor usa o próprio faro.
+
+## A empresa certa e a pessoa certa
+
+O ICP descreve a empresa. Dentro dela há pessoas com preocupações diferentes. Compras olha preço, prazo e risco de ficar sem fornecimento. A produção quer que a máquina não pare. A engenharia quer que o item atenda à especificação.
+
+Anote quem costuma participar da decisão nos seus melhores clientes. Isso define os cargos que entram na lista e muda o texto do [email de prospecção](/blog/email-prospeccao-b2b).
+
+## E se a indústria atende vários setores?
+
+Faça um perfil por setor, mas prospecte um de cada vez. Com um setor só, o vendedor aprende o vocabulário, repete o que funciona e ganha referência para citar. Escolha o que junta boa margem com capacidade livre na fábrica.
+
+## Quando revisar
+
+Reveja a cada seis meses, ou antes se a fábrica mudar: máquina nova, perda de um cliente grande, outra linha de produto. Olhe também os motivos de perda. Se muitas propostas caem por preço no mesmo segmento, talvez ele não seja o seu perfil. Os [indicadores comerciais](/blog/metricas-gestao-comercial-industria) mostram isso.
+
+## O próximo passo
+
+Com os critérios escritos em uma página, monte a [lista de empresas para prospectar](/blog/lista-empresas-prospeccao). Se quiser ver onde o ICP entra no processo inteiro, leia o guia de [prospecção B2B para indústrias](/blog/prospeccao-b2b-industrias).
+
+---
+
+*Quer definir o ICP da sua indústria com base na sua carteira? [Agende um diagnóstico gratuito](/#formulario).*`,
   },
   {
     slug: "feiras-industriais-funil",
@@ -394,7 +1030,7 @@ Com a prospecção rodando, estes artigos cobrem o que vem depois:
     category: "Prospecção",
     cluster: "prospeccao",
     isPillar: false,
-    internalLinks: ["prospeccao-b2b-industrias", "icp-industria", "prospeccao-ativa-vs-indicacao", "marketing-digital-industrias"],
+    internalLinks: ["prospeccao-b2b-industrias", "icp-industria", "prospeccao-ativa-b2b", "marketing-digital-industrias"],
     date: "",
     published: false,
     content: "",
@@ -660,7 +1296,7 @@ Para colocar o funil em pé:
     category: "Funil de Vendas",
     cluster: "funil",
     isPillar: false,
-    internalLinks: ["funil-vendas-industrial", "encurtar-ciclo-vendas-industrial", "email-frio-b2b-industrial", "cadencia-prospeccao-b2b"],
+    internalLinks: ["funil-vendas-industrial", "encurtar-ciclo-vendas-industrial", "email-prospeccao-b2b", "cadencia-prospeccao-b2b"],
     date: "",
     published: false,
     content: "",

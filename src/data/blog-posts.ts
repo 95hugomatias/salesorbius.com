@@ -167,7 +167,7 @@ Você não precisa de uma stack cara para começar. O mínimo viável:
 | Gerenciar pipeline | HubSpot CRM | Grátis |
 | Agendar reuniões | Cal.com | Grátis |
 
-Com menos de R$ 500/mês você tem uma operação de prospecção rodando.
+Se usar as versões gratuitas onde elas existem, o custo mensal fica no Sales Navigator e na ferramenta de envio. Os preços mudam, então confira no site de cada uma antes de contratar.
 
 ### Passo 6: Escreva mensagens que geram resposta
 
@@ -258,9 +258,9 @@ Com um ou dois vendedores, um bloco fixo na agenda já resolve o começo. Com ma
 
 **Não registrar os contatos.** Sem histórico, dois vendedores ligam para a mesma empresa e ninguém retoma a conversa em 90 dias. Um [CRM para indústria](/blog/crm-ferramentas-industrias) resolve isso, desde que a equipe use.
 
-## Como a Orbius ajuda
+## Como a Salesorbius ajuda
 
-Na Orbius, montamos o processo de prospecção completo para indústrias B2B: definição de ICP, construção de listas, cadências multicanal, scripts personalizados e acompanhamento de métricas.
+Na Salesorbius, montamos o processo de prospecção completo para indústrias B2B: definição de ICP, construção de listas, cadências multicanal, scripts personalizados e acompanhamento de métricas.
 
 O resultado é um pipeline previsível de oportunidades, sem depender de indicação.
 
@@ -1230,9 +1230,9 @@ Sem métricas, você não sabe onde o funil está travando. Pode ser que prospec
 
 Acompanhe essas métricas semanalmente. Se alguma taxa caiu, investigue. O funil conta a história do seu comercial — você só precisa ler.
 
-## Como a Orbius ajuda
+## Como a Salesorbius ajuda
 
-Na Orbius, montamos o funil de vendas completo para indústrias B2B: definição de etapas, critérios de passagem, implementação no CRM, scripts de qualificação e dashboard de acompanhamento.
+Na Salesorbius, montamos o funil de vendas completo para indústrias B2B: definição de etapas, critérios de passagem, implementação no CRM, scripts de qualificação e dashboard de acompanhamento.
 
 O resultado é visibilidade total do pipeline e previsibilidade de receita.
 
@@ -1387,7 +1387,7 @@ Duas formas de capturar:
 
 **SEO (orgânico):** Criar páginas que respondem exatamente o que seu comprador pesquisa. Não precisa ser conteúdo genérico. Precisa ser técnico, específico e útil. Um artigo sobre [como escolher o CRM certo para sua operação industrial](/blog/crm-ferramentas-industrias) pode atrair gestores comerciais que estão reorganizando o processo de vendas — e esses gestores podem virar clientes.
 
-**Google Ads (pago):** Anúncios que aparecem quando alguém pesquisa termos comerciais do seu setor. Funciona muito bem quando tem [landing page dedicada](/blog/landing-pages-b2b), formulário curto e oferta clara (diagnóstico gratuito, orçamento em 24h, catálogo técnico). Para fazer direito, leia o guia de [Google Ads para indústrias B2B](/blog/google-ads-industrias-b2b).
+**Google Ads (pago):** Anúncios que aparecem quando alguém pesquisa termos comerciais do seu setor. Funciona muito bem quando tem [landing page dedicada](/blog/landing-pages-b2b), formulário curto e oferta clara (diagnóstico gratuito, orçamento em 24h, catálogo técnico).
 
 ### LinkedIn como canal de relacionamento e prospecção
 
@@ -1409,7 +1409,7 @@ Email marketing B2B não é newsletter semanal com novidades da empresa. É uma 
 
 Um artigo bem feito sobre um problema técnico do seu setor trabalha para você 24 horas por dia, 365 dias por ano. Enquanto o anúncio para de gerar resultado no segundo que você corta o orçamento, o artigo continua ranqueando no Google.
 
-A diferença é que conteúdo industrial precisa ser útil de verdade. O comprador técnico percebe em 10 segundos se o texto foi escrito por quem entende do assunto ou por um estagiário que pesquisou no Google. Detalhamos como fazer isso funcionar no guia de [conteúdo para indústrias](/blog/marketing-conteudo-industrias).
+A diferença é que conteúdo industrial precisa ser útil de verdade. O comprador técnico percebe em 10 segundos se o texto foi escrito por quem entende do assunto ou por um estagiário que pesquisou no Google.
 
 ## Inbound, outbound ou os dois?
 
@@ -1420,8 +1420,6 @@ Essa é a dúvida de todo diretor comercial de indústria. A resposta curta: os 
 **Se você quer construir um canal previsível a médio/longo prazo:** Inbound. SEO, conteúdo, Google Ads. Demora 3-6 meses para ganhar tração, mas depois o custo por lead cai consistentemente.
 
 **O cenário ideal:** Outbound sustenta o curto prazo enquanto o inbound amadurece. Depois de 6-12 meses, os dois canais se alimentam — o conteúdo que você criou para SEO serve como material de apoio na cadência de outbound, e os leads de inbound entram direto no [funil](/blog/funil-vendas-industrial) que já está rodando.
-
-Aprofundamos essa análise no artigo sobre [inbound vs outbound para o setor industrial](/blog/inbound-vs-outbound-industrial).
 
 ## O erro fatal: marketing sem processo comercial
 
@@ -1449,7 +1447,7 @@ Se sua indústria nunca fez marketing digital de verdade, não tente fazer tudo 
 
 ---
 
-*Precisa de ajuda para montar a estratégia digital da sua indústria? A Orbius conecta marketing e vendas para que o investimento realmente vire faturamento. [Agende um diagnóstico gratuito.](/#formulario)*`,
+*Precisa de ajuda para montar a estratégia digital da sua indústria? A Salesorbius conecta marketing e vendas para que o investimento realmente vire faturamento. [Agende um diagnóstico gratuito.](/#formulario)*`,
   },
   {
     slug: "gerar-leads-industrias",
@@ -1609,8 +1607,6 @@ O que deveria guiar a escolha:
 
 **Custo real.** Não é só a mensalidade. É o tempo de implementação, o treinamento, a migração de dados. Um CRM "grátis" que leva 3 meses para configurar pode custar mais que um pago que roda em uma semana.
 
-Para quem quer ver a comparação detalhada entre as opções do mercado brasileiro, montamos um [comparativo completo de CRMs para indústrias](/blog/comparativo-crm-industrias).
-
 ## A implementação que funciona (e a que não funciona)
 
 A Metalcorte escolheu o Pipedrive. Simples, visual, R$ 60/mês por vendedor. Boa escolha. Mas a escolha da ferramenta é 20% do trabalho. Os outros 80% são implementação.
@@ -1628,8 +1624,6 @@ Contrata a ferramenta. Convida os vendedores. Diz "comecem a usar". Resultado: n
 **Terceiro, treinou em cenário real.** Não fez treinamento genérico. Pegou 10 oportunidades reais do Ricardo e cadastrou junto com ele. "Esse lead aqui, a Ferramentaria São Paulo, está em que etapa? Proposta enviada? Qual o valor? Quando é o follow-up?" Em uma hora, o Ricardo entendeu.
 
 **Quarto, fez reunião semanal de pipeline.** Toda segunda-feira, 30 minutos. Seu Carlos e os dois vendedores olham o dashboard: quantas oportunidades em cada etapa, quanto vale o pipeline, quais deals estão parados. Se o vendedor não atualizou, fica na cara. A reunião cria o hábito.
-
-Detalhamos todo esse processo no artigo sobre [como implementar um CRM na indústria sem travar a equipe](/blog/implementar-crm-industria).
 
 ## Três meses depois
 
@@ -1665,7 +1659,7 @@ O primeiro passo é ter um [processo de prospecção](/blog/prospeccao-b2b-indus
 
 ---
 
-*A Orbius implementa CRM e processo comercial em indústrias B2B. Se o cenário da Metalcorte pareceu familiar, [agende um diagnóstico gratuito](/#formulario) e descubra quanto pipeline você está deixando escapar.*`,
+*A Salesorbius implementa CRM e processo comercial em indústrias B2B. Se o cenário da Metalcorte pareceu familiar, [agende um diagnóstico gratuito](/#formulario) e descubra quanto pipeline você está deixando escapar.*`,
   },
   {
     slug: "comparativo-crm-industrias",
@@ -1786,7 +1780,7 @@ Como calcular: cada etapa do funil tem uma probabilidade histórica de conversã
 
 Se você tem R$ 500 mil em propostas enviadas, o pipeline ponderado dessa etapa é R$ 300 mil (60%). Some todas as etapas e você tem uma previsão realista.
 
-**Por que isso importa:** Se a meta mensal é R$ 400 mil e o pipeline ponderado está em R$ 250 mil, você sabe — hoje, não no fim do mês — que vai faltar. Tempo de reagir: agora. Detalhamos a mecânica completa no artigo sobre [previsão de receita com pipeline](/blog/previsao-receita-pipeline-industrial).
+**Por que isso importa:** Se a meta mensal é R$ 400 mil e o pipeline ponderado está em R$ 250 mil, você sabe — hoje, não no fim do mês — que vai faltar. Tempo de reagir: agora.
 
 **Sinal de alerta:** Pipeline ponderado menor que 2x a meta mensal. Se sua meta é R$ 400 mil, você precisa de pelo menos R$ 800 mil em pipeline bruto para ter margem de segurança.
 
@@ -1808,8 +1802,6 @@ Quando uma taxa cai, você encontrou o gargalo. E gargalos diferentes pedem solu
 **Taxa de reunião→proposta baixa:** O vendedor não está entendendo o cenário do cliente. Está apresentando produto em vez de entender problema. Treinamento em venda consultiva resolve.
 
 **Taxa de proposta→fechamento baixa (menos de 20%):** Ou as propostas não são competitivas, ou o follow-up está fraco, ou o vendedor está enviando proposta para quem não deveria (lead mal qualificado).
-
-Para benchmarks detalhados por setor, veja o artigo sobre [taxas de conversão B2B](/blog/taxa-conversao-b2b-benchmarks).
 
 ## Bloco 3: A velocidade (quanto tempo leva para fechar)
 
@@ -1847,7 +1839,7 @@ Agora sim, os números que todo mundo olha:
 
 **Ticket médio:** O valor médio por venda fechada. Se está caindo, pode significar que o vendedor está dando desconto demais ou que o mix de clientes mudou.
 
-**CAC (Custo de Aquisição de Cliente):** Quanto custou para trazer cada novo cliente. Some todo o investimento em vendas e marketing e divida pelo número de clientes novos. Se o CAC está subindo, algo na eficiência está piorando. Aprofundamos esse cálculo no artigo sobre [ROI de marketing B2B](/blog/roi-marketing-b2b-industrial).
+**CAC (Custo de Aquisição de Cliente):** Quanto custou para trazer cada novo cliente. Some todo o investimento em vendas e marketing e divida pelo número de clientes novos. Se o CAC está subindo, algo na eficiência está piorando.
 
 **Win rate:** Das oportunidades que chegaram em proposta, qual percentual virou venda? E mais importante: **por que as outras não fecharam?**
 
@@ -1862,8 +1854,6 @@ Toda oportunidade perdida deveria ter um motivo registrado no [CRM](/blog/crm-fe
 - "Fechou com concorrente" em 25%? Mapeie quem está ganhando e por quê.
 
 Esses padrões revelam onde investir energia. Se 40% das perdas são por preço e você está gastando tempo treinando cold call, está resolvendo o problema errado.
-
-Montamos um framework completo para isso no artigo sobre [como diagnosticar gargalos no funil](/blog/diagnosticar-gargalos-funil).
 
 ## Frequência: quando olhar cada número
 
@@ -1889,8 +1879,6 @@ Não precisa começar com tudo. Se você não mede nada hoje, comece com cinco n
 
 Esses cinco números, acompanhados toda semana, já mudam completamente a visibilidade do comercial. O [CRM](/blog/crm-ferramentas-industrias) gera isso automaticamente — não precisa montar planilha.
 
-Para quem quer o dashboard completo com todos os painéis, detalhamos no artigo [dashboard comercial para indústrias](/blog/dashboard-comercial-industrias).
-
 ## A diferença entre saber e agir
 
 Métricas não valem nada se ninguém age sobre elas. O dashboard é um mapa, não um GPS. Ele mostra onde você está, mas a decisão de mudar de rota é sua.
@@ -1901,7 +1889,7 @@ A indústria que mede certo e age rápido cresce de forma previsível. A que nã
 
 ---
 
-*Quer implementar um dashboard comercial na sua indústria? A Orbius monta o painel, configura no CRM e treina a equipe para usar. [Agende o diagnóstico gratuito.](/#formulario)*`,
+*Quer implementar um dashboard comercial na sua indústria? A Salesorbius monta o painel, configura no CRM e treina a equipe para usar. [Agende o diagnóstico gratuito.](/#formulario)*`,
   },
   {
     slug: "roi-marketing-b2b-industrial",
@@ -1995,8 +1983,6 @@ Mas se o pipeline dele está meio vazio e mesmo assim ele parece ocupado, o prob
 
 Se a resposta for não, contratar outro vendedor vai duplicar o caos, não o resultado. Primeiro processo, depois gente. Sempre nessa ordem.
 
-Para o passo a passo completo de como fazer essa primeira contratação, leia o artigo sobre [montar o primeiro time de vendas](/blog/montar-time-vendas-industria).
-
 ## "Devo contratar vendedor interno ou representante externo?"
 
 Essa é a pergunta de um milhão. E a resposta mudou muito nos últimos anos.
@@ -2008,8 +1994,6 @@ Além disso, o representante não segue seu processo. Ele tem o processo dele. N
 **Vendedor interno (CLT ou PJ dedicado):** Custa mais fixo. Precisa de treinamento. Leva meses para performar. Mas segue o processo da empresa, registra tudo no [CRM](/blog/crm-ferramentas-industrias), e o relacionamento com o cliente fica na casa.
 
 **A recomendação para a maioria das indústrias:** Comece com inside sales (vendedor interno que prospecta e vende por telefone, email e videoconferência). Quando o volume justificar, adicione um representante externo para regiões específicas — mas com processo definido e CRM obrigatório.
-
-Aprofundamos essa análise com prós e contras detalhados no artigo sobre [vendedor interno vs externo na indústria](/blog/vendedor-interno-vs-externo).
 
 ## "Meu vendedor é bom tecnicamente, mas não prospecta. O que faço?"
 
@@ -2039,15 +2023,13 @@ Não tem resposta universal, mas tem princípios que funcionam na indústria:
 
 **Tenha um acelerador.** Acima de 100% da meta, a comissão sobe. 110% da meta? Comissão dobra no que exceder. Isso premia quem performa acima e cria incentivo real.
 
-Os modelos mais usados na indústria brasileira estão detalhados no artigo sobre [comissionamento para vendedores industriais](/blog/comissionamento-vendedores-industriais).
-
 ## "Contratei e não deu certo. O que fiz de errado?"
 
 Quase sempre, um desses três:
 
 **1. Contratou pelo currículo, não pelo perfil.** Na indústria, todo mundo quer o vendedor que "já tem carteira no setor". Faz sentido, mas carteira sem processo é o mesmo problema que você já tem. Às vezes o vendedor que vem de outro setor mas tem disciplina de prospecção entrega mais que o veterano que vive de indicação.
 
-**2. Não deu onboarding.** O vendedor entrou e ouviu "faz como o Ricardo faz". Sem script, sem cadência, sem meta clara, sem treinamento de produto estruturado. Ficou perdido 3 meses e saiu. A culpa não é dele — é da falta de processo. Aprenda como treinar certo no artigo sobre [treinamento para venda consultiva](/blog/treinar-equipe-venda-consultiva).
+**2. Não deu onboarding.** O vendedor entrou e ouviu "faz como o Ricardo faz". Sem script, sem cadência, sem meta clara, sem treinamento de produto estruturado. Ficou perdido 3 meses e saiu. A culpa não é dele — é da falta de processo.
 
 **3. Não mediu cedo o suficiente.** Se depois de 60 dias o vendedor novo não está abrindo pipeline (mesmo que não tenha fechado nada ainda), precisa intervir. Olhe as [métricas de atividade](/blog/metricas-gestao-comercial-industria): quantas empresas prospectou, quantas reuniões agendou, quantas propostas mandou. Se os números de atividade estão baixos, o problema é esforço ou método — e dá para corrigir. Se os números são altos mas não convertem, o problema é qualidade — e o treinamento resolve.
 
@@ -2081,8 +2063,6 @@ Três coisas que criam cultura de vendas:
 
 **Processo.** Parece contraditório, mas processo gera cultura. Quando tem reunião semanal, meta clara, CRM atualizado e cobrança justa — o time entende que vendas é sério. Não é "o que der, deu". É disciplina, como qualquer outra área da fábrica.
 
-Aprofundamos esse tema no artigo sobre [cultura de vendas na indústria](/blog/cultura-vendas-industria).
-
 ## A pergunta que ninguém faz (mas deveria)
 
 "O problema do meu comercial é gente ou é processo?"
@@ -2093,7 +2073,7 @@ Antes de trocar o time, troque o sistema. Defina o [funil](/blog/funil-vendas-in
 
 ---
 
-*A Orbius estrutura equipes comerciais para indústrias B2B: processo, CRM, métricas e treinamento. Se o comercial da sua fábrica precisa de organização, [agende o diagnóstico gratuito](/#formulario).*`,
+*A Salesorbius estrutura equipes comerciais para indústrias B2B: processo, CRM, métricas e treinamento. Se o comercial da sua fábrica precisa de organização, [agende o diagnóstico gratuito](/#formulario).*`,
   },
   {
     slug: "treinar-equipe-venda-consultiva",
@@ -2210,8 +2190,6 @@ Vende, negocia, cuida de produção, resolve financeiro. Não sobra tempo para p
 - **3-5 sinais:** Tem problemas estruturais. Consultoria pode acelerar, mas avalie se consegue resolver internamente primeiro.
 - **0-2 sinais:** Provavelmente não precisa de consultoria. O comercial tem base — pode ser que precise só de ajustes pontuais.
 
-Para um diagnóstico mais profundo de cada sinal, leia sobre os [sinais de que o comercial da sua indústria está travado](/blog/sinais-comercial-travado).
-
 ## O que uma consultoria de vendas faz (de verdade)
 
 Existe muita confusão. Consultoria de vendas não é:
@@ -2250,8 +2228,6 @@ A comparação mais comum. "Por esse valor eu contrato um vendedor." Vamos fazer
 
 A diferença fundamental: o vendedor sem processo é uma aposta. A consultoria constrói o sistema que faz qualquer vendedor performar. O processo fica na empresa para sempre. O vendedor pode ir embora amanhã.
 
-Detalhamos essa comparação com cenários de custo reais no artigo [consultoria comercial vs contratar vendedor](/blog/consultoria-vs-contratar-vendedor). Para entender os valores de mercado para terceirizar apenas a prospecção, veja [quanto custa terceirizar a prospecção](/blog/custo-terceirizar-prospeccao).
-
 ## Quando NÃO contratar consultoria
 
 Honestidade é fundamental. Consultoria não resolve tudo. Não contrate se:
@@ -2276,8 +2252,6 @@ Se decidiu que faz sentido, o próximo passo é escolher bem. O mercado tem muit
 
 **Veja se medem resultado.** Toda consultoria séria define métricas no início e reporta evolução. Se não propõem dashboard de acompanhamento, não sabem medir o próprio trabalho.
 
-Montamos um checklist completo no artigo sobre [como escolher uma consultoria de vendas B2B](/blog/escolher-consultoria-vendas-b2b).
-
 ## O resultado que uma indústria pode esperar
 
 Sem prometer números (cada caso é um caso), o que tipicamente acontece quando uma indústria implementa processo comercial com ajuda de consultoria:
@@ -2290,8 +2264,6 @@ Sem prometer números (cada caso é um caso), o que tipicamente acontece quando 
 
 **6 meses:** O processo está maduro. O time faz sem precisar de acompanhamento externo. A base de clientes prospectados cresce todo mês. A dependência de indicação caiu pela metade. O comercial opera como a produção: com processo, métrica e previsibilidade.
 
-Leia um exemplo concreto desse processo no artigo [case: como uma indústria saiu de 0 a 20 clientes com outbound](/blog/case-0-a-20-clientes-outbound).
-
 ## A pergunta final
 
 Volte ao diagnóstico lá em cima. Some seus sinais. Olhe para o custo de não fazer nada — os deals perdidos por falta de follow-up, o vendedor que saiu e levou a carteira, os meses de montanha-russa.
@@ -2302,7 +2274,7 @@ Se o seu diagnóstico apontou 6+ sinais, o [comercial da sua indústria está tr
 
 ---
 
-*A Orbius é consultoria de processo comercial especializada em indústrias B2B. Se o diagnóstico acima pareceu familiar, [agende uma conversa gratuita](/#formulario) e vamos entender juntos se faz sentido para o seu momento.*`,
+*A Salesorbius é consultoria de processo comercial especializada em indústrias B2B. Se o diagnóstico acima pareceu familiar, [agende uma conversa gratuita](/#formulario) e vamos entender juntos se faz sentido para o seu momento.*`,
   },
   {
     slug: "custo-terceirizar-prospeccao",

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
@@ -63,6 +64,8 @@ function OrbitalMark({ size = 32 }: { size?: number }) {
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Só a home tem fundo escuro no topo; nas outras páginas o menu branco sumiria
+  const solid = usePathname() !== "/" || scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -73,7 +76,7 @@ export function Navbar() {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-navy/95 backdrop-blur-md shadow-lg" : "bg-transparent"
+        solid ? "bg-navy/95 backdrop-blur-md shadow-lg" : "bg-transparent"
       }`}
     >
       <div className="mx-auto max-w-6xl px-6 flex items-center justify-between h-20 md:h-24">

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     description: "Uma conversa sobre a operação comercial da sua indústria e o que merece atenção primeiro.",
     url: "https://www.salesorbius.com/diagnostico", type: "website",
   },
-  twitter: { card: "summary", title: "Diagnóstico comercial gratuito | Salesorbius", description: "Entenda onde sua indústria perde vendas." },
+  twitter: { card: "summary_large_image", title: "Diagnóstico comercial gratuito | Salesorbius", description: "Entenda onde sua indústria perde vendas." },
 };
 
 const resultados = [

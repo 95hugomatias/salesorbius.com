@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
         destination: "https://www.salesorbius.com/:path*",
         permanent: true,
       },
+      // .com.br (com e sem www) → site principal no .com
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:www\\.)?salesorbius\\.com\\.br" }],
+        destination: "https://www.salesorbius.com/:path*",
+        permanent: true,
+      },
     ];
   },
 };

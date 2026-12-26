@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatedSection } from "./AnimatedSection";
+import { CAMPO_ISCA, CampoIsca } from "./CampoIsca";
 
 const desafioOptions = [
   "Dependo de indicação para vender",
@@ -230,6 +231,7 @@ export function Formulario() {
       desafio: (form.elements.namedItem("desafio") as HTMLSelectElement).value,
       comoConheceu: (form.elements.namedItem("comoConheceu") as HTMLSelectElement).value,
       lgpd: true,
+      [CAMPO_ISCA]: (form.elements.namedItem(CAMPO_ISCA) as HTMLInputElement).value,
     };
 
     try {
@@ -343,8 +345,9 @@ export function Formulario() {
       });
     }
   }}
-  className="space-y-4 text-left"
+  className="relative space-y-4 text-left"
 >
+              <CampoIsca />
               <div>
                 <input
                   type="text"

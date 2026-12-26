@@ -1,4 +1,10 @@
+import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { CAMPO_ISCA } from "@/components/CampoIsca";
+import { dataEntrada, enviarPlanilha } from "@/lib/planilha";
+
+export const runtime = "nodejs";
+export const maxDuration = 30;
 
 const FREE_EMAIL_DOMAINS = [
   "gmail.com", "yahoo.com", "yahoo.com.br", "hotmail.com", "hotmail.com.br",
@@ -15,6 +21,10 @@ export async function POST(request: Request) {
       nome, telefone, email, empresa, site,
       faturamento, funcionarios, setor, desafio, comoConheceu, lgpd,
     } = body;
+
+    if (body[CAMPO_ISCA]) {
+      return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
+    }
 
     // Required field validation
     if (!nome || !telefone || !email || !empresa || !faturamento || !funcionarios || !setor || !desafio || !comoConheceu) {
@@ -50,28 +60,24 @@ export async function POST(request: Request) {
       );
     }
 
-    // Send to Make webhook
-    const now = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
-    const [data, hora] = now.split(", ");
-
-    const webhookRes = await fetch("https://hook.us1.make.com/4lhdoebay1rnifpiifzh9524oosdxrx2", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nome, telefone, email, empresa,
+    const now = new Date();
+    try {
+      await enviarPlanilha("lead", {
+        solicitacao_id: randomUUID(),
+        data_entrada: dataEntrada(now),
+        consentimento_em: now.toISOString(),
+        interesse_confirmado: "pendente",
+        formulario: "home",
+        nome, telefone: phoneDigits, email, empresa,
         site: site || "",
-        setor, faturamento, funcionarios,
-        desafio, como_conheceu: comoConheceu,
-        data_conversao: data,
-        hora_conversao: hora,
-      }),
-    });
-
-    if (!webhookRes.ok) {
-      console.error("Make webhook error:", webhookRes.status, await webhookRes.text());
+        setor, faturamento, funcionarios, desafio,
+        como_conheceu: comoConheceu,
+      });
+    } catch (error) {
+      console.error("Falha ao gravar o contato da home:", error);
       return NextResponse.json(
         { error: "Erro ao enviar formulário." },
-        { status: 500 }
+        { status: 502 }
       );
     }
 

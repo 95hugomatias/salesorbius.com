@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { getVariante, normalizar, validar } from "@/lib/diagnostico";
+import { CAMPO_ISCA } from "@/components/CampoIsca";
+import { dataEntrada, enviarPlanilha } from "@/lib/planilha";
 import { randomUUID } from "node:crypto";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
@@ -13,6 +16,7 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
   }
+  if (body[CAMPO_ISCA]) return NextResponse.json({ error: "Dados inválidos." }, { status: 400 });
   const data = normalizar(body);
   const errors = validar(data);
   if (Object.keys(errors).length) return NextResponse.json({ error: "Confira os campos indicados.", errors }, { status: 400 });
@@ -26,35 +30,23 @@ export async function POST(request: Request) {
   }
   const now = new Date();
   const solicitacaoId = randomUUID();
-  const webhook = process.env.MAKE_DIAGNOSTICO_WEBHOOK_URL || "https://hook.us1.make.com/4lhdoebay1rnifpiifzh9524oosdxrx2";
+  const cluster = getVariante(body.cluster).slug;
   try {
-    const result = await fetch(webhook, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(15000),
-      body: JSON.stringify({
-        solicitacao_id: solicitacaoId,
-interesse_confirmado: "pendente",
-        nome: data.nome, telefone: data.telefone.replace(/\D/g, ""), email: data.email,
-        empresa: data.empresa, setor: data.setor, desafio: data.desafio,
-        papel_comercial: data.papelComercial, pessoas_vendas: data.equipeComercial,
-        formulario: "diagnostico_lp", cluster: getVariante(body.cluster).slug,
-        lgpd: data.lgpd, consentimento_em: now.toISOString(), consentimento_versao: "diagnostico-2026-09-24",
-        data_conversao: now.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" }),
-        hora_conversao: now.toLocaleTimeString("pt-BR", { timeZone: "America/Sao_Paulo", hour12: false }),
-        atribuicao: attribution,
-      }),
+    await enviarPlanilha("lead", {
+      ...attribution,
+      solicitacao_id: solicitacaoId,
+      data_entrada: dataEntrada(now),
+      consentimento_em: now.toISOString(),
+      interesse_confirmado: "pendente",
+      formulario: "diagnostico_lp",
+      nome: data.nome, telefone: data.telefone.replace(/\D/g, ""), email: data.email,
+      empresa: data.empresa, setor: data.setor, desafio: data.desafio,
+      papel_comercial: data.papelComercial, pessoas_vendas: data.equipeComercial,
+      cluster,
     });
-    if (!result.ok) {
-      console.error("Falha no webhook do diagnóstico:", result.status);
-      return NextResponse.json({ error: "Não foi possível confirmar o envio." }, { status: 502 });
-    }
-    return NextResponse.json({
-  success: true,
-  solicitacao_id: solicitacaoId,
-  cluster: getVariante(body.cluster).slug,
-});
-  } catch {
-    console.error("Falha de conexão com o webhook do diagnóstico.");
+  } catch (error) {
+    console.error("Falha ao gravar o diagnóstico:", error);
     return NextResponse.json({ error: "Não foi possível confirmar o envio." }, { status: 502 });
   }
+  return NextResponse.json({ success: true, solicitacao_id: solicitacaoId, cluster });
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CAMPOS, DORES, EQUIPES, PAPEIS, normalizar, validar, type Campo, type DadosDiagnostico, type Erros, type Variante } from "@/lib/diagnostico";
+import { CAMPO_ISCA, CampoIsca } from "./CampoIsca";
 
 type Evento = "form_view" | "form_start" | "form_progress" | "form_error" | "form_submit_attempt" | "generate_lead";
 function track(event: Evento, cluster: string, extra: Record<string, unknown> = {}) {
@@ -110,7 +111,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
     try {
       const response = await fetch("/api/diagnostico", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, cluster: variante.slug, atribuicao: atribuicao() }),
+        body: JSON.stringify({ ...data, [CAMPO_ISCA]: new FormData(form).get(CAMPO_ISCA), cluster: variante.slug, atribuicao: atribuicao() }),
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.success !== true) {
@@ -170,7 +171,8 @@ try {
   if (sent) return <div role="status" className="rounded-2xl border border-green-700/30 bg-green-50 p-6"><h3 className="text-xl font-semibold">Recebemos sua solicitação.</h3><p className="mt-3 leading-relaxed">Nós vamos revisar as informações e entrar em contato pelo WhatsApp em até 24h. Se houver aderência, combinamos o melhor horário para o diagnóstico.</p><a href="/obrigado" className="mt-4 inline-block underline">Ver próximos passos</a></div>;
 
   return (
-    <form ref={formRef} noValidate onSubmit={handleSubmit} onChange={event => change(event.target)} onBlur={event => progress(event.target)} className="space-y-8" aria-busy={sending}>
+    <form ref={formRef} noValidate onSubmit={handleSubmit} onChange={event => change(event.target)} onBlur={event => progress(event.target)} className="relative space-y-8" aria-busy={sending}>
+      <CampoIsca />
       <p className="text-sm text-[#505867]">Os campos com * são obrigatórios.</p>
       <fieldset disabled={sending} className="space-y-5 disabled:opacity-70">
         <legend className="mb-5 text-xl font-semibold">Etapa inicial</legend>

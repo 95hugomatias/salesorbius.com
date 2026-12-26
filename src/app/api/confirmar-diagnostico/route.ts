@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getVariante } from "@/lib/diagnostico";
+import { dataEntrada, enviarPlanilha } from "@/lib/planilha";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -36,43 +36,17 @@ export async function POST(request: Request) {
     );
   }
 
-  const webhook =
-    process.env.MAKE_CONFIRMACAO_WEBHOOK_URL ||
-    "https://hook.us1.make.com/kg2i782bn1cktyg372wv6bjn2axbkdcc";
-
   try {
-    const response = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(20000),
-      body: JSON.stringify({
-        solicitacao_id: solicitacaoId,
-        lp_cluster: getVariante(body.lp_cluster).slug,
-        interesse_confirmado: "sim",
-        data_confirmacao: new Date().toISOString(),
-      }),
+    const result = await enviarPlanilha("confirmar", {
+      solicitacao_id: solicitacaoId,
+      confirmado_em: dataEntrada(new Date()),
     });
-
-    const result = await response.json().catch(() => null);
-
-    // "Accepted" ou entrada na fila não comprovam atualização da planilha.
-    if (
-      !response.ok ||
-      result?.confirmed !== true ||
-      result?.solicitacao_id !== solicitacaoId ||
-      typeof result?.already_confirmed !== "boolean"
-    ) {
-      return NextResponse.json(
-        { error: "Não foi possível confirmar a atualização do cadastro." },
-        { status: 502 }
-      );
-    }
-
     return NextResponse.json({
       confirmed: true,
-      already_confirmed: result.already_confirmed,
+      already_confirmed: result.ja_confirmado === true,
     });
-  } catch {
+  } catch (error) {
+    console.error("Falha ao confirmar interesse:", error);
     return NextResponse.json(
       { error: "Não foi possível concluir a confirmação agora." },
       { status: 502 }

@@ -31,7 +31,10 @@ function lerSolicitacao(): Solicitacao | null {
   }
 }
 
-export function ConfirmarDiagnostico() {
+// Mantém em sincronia os dois botões da página (topo e final).
+const EVENTO_CONFIRMADO = "salesorbius:confirmado";
+
+export function ConfirmarDiagnostico({ topo = false }: { topo?: boolean }) {
   const locked = useRef(false);
   const [status, setStatus] = useState<
     "loading" | "ready" | "sending" | "confirmed" | "unavailable"
@@ -55,6 +58,15 @@ export function ConfirmarDiagnostico() {
     } catch {
       setStatus("ready");
     }
+  }, []);
+
+  useEffect(() => {
+    const aoConfirmar = () => {
+      setError("");
+      setStatus("confirmed");
+    };
+    window.addEventListener(EVENTO_CONFIRMADO, aoConfirmar);
+    return () => window.removeEventListener(EVENTO_CONFIRMADO, aoConfirmar);
   }, []);
 
   async function confirmar() {
@@ -89,6 +101,7 @@ export function ConfirmarDiagnostico() {
 
       confirmed = true;
       setStatus("confirmed");
+      window.dispatchEvent(new Event(EVENTO_CONFIRMADO));
 
       try {
         sessionStorage.setItem(
@@ -137,6 +150,9 @@ export function ConfirmarDiagnostico() {
   }
 
   if (status === "unavailable") {
+    // O aviso completo aparece uma vez só, no final da página.
+    if (topo) return null;
+
     return (
       <p className="text-sm leading-relaxed text-white/75">
         Não foi possível recuperar sua solicitação nesta aba. Se você já

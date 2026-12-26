@@ -26,6 +26,13 @@ export default function ObrigadoPage() {
             Solicitação recebida
           </p>
 
+          <div className="mb-14 border-b border-white/15 pb-12">
+            <p className="mb-8 text-xl leading-relaxed text-white md:text-2xl">
+              Recebi seu cadastro. Falo com você pelo WhatsApp em até 24h.
+            </p>
+            <ConfirmarDiagnostico topo />
+          </div>
+
           <h1 className="text-3xl font-bold leading-tight md:text-5xl">
             Antes de conversarmos, quero me apresentar.
           </h1>
@@ -33,7 +40,7 @@ export default function ObrigadoPage() {
 
         <div className="space-y-6 text-lg leading-relaxed text-white/80">
           <p>
-            Para muitas empresas, o trabalho do anúncio termina quando alguém
+            Para muitas empresas, o trabalho do site termina quando alguém
             preenche o formulário. O contato entra numa lista e a equipe
             comercial assume dali.
           </p>

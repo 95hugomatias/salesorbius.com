@@ -58,21 +58,9 @@ const setorOptions = [
   "Outro",
 ];
 
-const FREE_EMAIL_DOMAINS = [
-  "gmail.com", "yahoo.com", "yahoo.com.br", "hotmail.com", "hotmail.com.br",
-  "outlook.com", "outlook.com.br", "live.com", "aol.com", "icloud.com",
-  "protonmail.com", "mail.com", "zoho.com", "yandex.com", "gmx.com",
-  "uol.com.br", "bol.com.br", "terra.com.br", "ig.com.br", "globo.com",
-  "r7.com", "zipmail.com.br",
-];
-
 function validateEmail(email: string): string | null {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) return "E-mail inválido.";
-  const domain = email.split("@")[1]?.toLowerCase();
-  if (FREE_EMAIL_DOMAINS.includes(domain)) {
-    return "Use seu e-mail corporativo (não aceitamos Gmail, Hotmail, etc).";
-  }
   return null;
 }
 
@@ -379,7 +367,7 @@ export function Formulario() {
                   type="email"
                   name="email"
                   required
-                  placeholder="E-mail corporativo *"
+                  placeholder="E-mail *"
                   onChange={() => {
                     if (errors.email) setErrors((p) => ({ ...p, email: "" }));
                   }}

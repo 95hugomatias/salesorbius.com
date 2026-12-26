@@ -6,14 +6,6 @@ import { dataEntrada, enviarPlanilha } from "@/lib/planilha";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const FREE_EMAIL_DOMAINS = [
-  "gmail.com", "yahoo.com", "yahoo.com.br", "hotmail.com", "hotmail.com.br",
-  "outlook.com", "outlook.com.br", "live.com", "aol.com", "icloud.com",
-  "protonmail.com", "mail.com", "zoho.com", "yandex.com", "gmx.com",
-  "uol.com.br", "bol.com.br", "terra.com.br", "ig.com.br", "globo.com",
-  "r7.com", "zipmail.com.br",
-];
-
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -34,11 +26,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // Email domain validation
-    const emailDomain = email.split("@")[1]?.toLowerCase();
-    if (FREE_EMAIL_DOMAINS.includes(emailDomain)) {
+    // Email format validation
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
-        { error: "Use seu e-mail corporativo." },
+        { error: "E-mail inválido." },
         { status: 400 }
       );
     }

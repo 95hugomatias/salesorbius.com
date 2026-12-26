@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { STORAGE_KEY } from "@/lib/solicitacao";
 
 type Solicitacao = {
   solicitacao_id: string;
   lp_cluster: string;
 };
-
-const STORAGE_KEY = "salesorbius_solicitacao";
 
 function lerSolicitacao(): Solicitacao | null {
   try {

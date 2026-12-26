@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CAMPOS, DORES, EQUIPES, PAPEIS, normalizar, validar, type Campo, type DadosDiagnostico, type Erros, type Variante } from "@/lib/diagnostico";
+import { guardarSolicitacao } from "@/lib/solicitacao";
 import { CAMPO_ISCA, CampoIsca } from "./CampoIsca";
 
 type Evento = "form_view" | "form_start" | "form_progress" | "form_error" | "form_submit_attempt" | "generate_lead";
@@ -125,22 +126,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
         return;
       }
       // Guarda os dados necessários para confirmar o interesse na página de obrigado.
-try {
-  sessionStorage.removeItem("salesorbius_solicitacao");
-
-  if (typeof result.solicitacao_id === "string" && result.solicitacao_id) {
-    sessionStorage.setItem(
-      "salesorbius_solicitacao",
-      JSON.stringify({
-        solicitacao_id: result.solicitacao_id,
-        lp_cluster: variante.slug,
-      })
-    );
-  }
-} catch {
-  // Uma restrição do navegador não deve impedir a conclusão do cadastro.
-  console.warn("Não foi possível guardar os dados para a confirmação.");
-}
+      guardarSolicitacao(result.solicitacao_id, variante.slug);
       converted.current = true;
       setSent(true);
       // Aguarda as tags quando possível; o redirecionamento também funciona sem GTM.

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatedSection } from "./AnimatedSection";
+import { guardarSolicitacao } from "@/lib/solicitacao";
 import { CAMPO_ISCA, CampoIsca } from "./CampoIsca";
 
 const desafioOptions = [
@@ -117,7 +118,7 @@ export function Formulario() {
 
   function track(
     event: string,
-    parameters: Record<string, string | number> = {}
+    parameters: Record<string, unknown> = {}
   ) {
     // Uma falha de medição nunca deve impedir o envio do formulário.
     try {
@@ -230,15 +231,23 @@ export function Formulario() {
       });
 
       if (res.ok) {
-        if (!convertedRef.current) {
-          convertedRef.current = true;
-          track("generate_lead");
-        }
-
+        convertedRef.current = true;
+        const result = await res.json().catch(() => null);
+        guardarSolicitacao(result?.solicitacao_id, "home");
         setStatus("sent");
-        form.reset();
-        setPhone("");
-        setLgpd(false);
+
+        // Aguarda as tags quando possível; o redirecionamento também funciona sem GTM.
+        await new Promise<void>((resolve) => {
+          const timeout = window.setTimeout(resolve, 1800);
+          track("generate_lead", {
+            eventCallback: () => {
+              window.clearTimeout(timeout);
+              resolve();
+            },
+            eventTimeout: 1500,
+          });
+        });
+        window.location.assign("/obrigado");
       } else {
         track("form_error", {
           error_type: "server",
@@ -273,6 +282,9 @@ export function Formulario() {
               <p className="text-navy/50 font-medium">
                 Respondo em até 24h pelo WhatsApp.
               </p>
+              <a href="/obrigado" className="mt-4 inline-block text-navy underline">
+                Ver próximos passos
+              </a>
             </div>
           </AnimatedSection>
         ) : (

@@ -52,9 +52,10 @@ export async function POST(request: Request) {
     }
 
     const now = new Date();
+    const solicitacaoId = randomUUID();
     try {
       await enviarPlanilha("lead", {
-        solicitacao_id: randomUUID(),
+        solicitacao_id: solicitacaoId,
         data_entrada: dataEntrada(now),
         consentimento_em: now.toISOString(),
         interesse_confirmado: "pendente",
@@ -72,7 +73,7 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ success: true, solicitacao_id: solicitacaoId });
   } catch {
     return NextResponse.json(
       { error: "Erro interno do servidor." },

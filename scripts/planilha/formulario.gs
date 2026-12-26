@@ -11,15 +11,16 @@ const COLUNAS = [
   ['UTM Campaign', 'utm_campaign'], ['UTM Medium', 'utm_medium'], ['UTM Source', 'utm_source'],
   ['UTM Content', 'utm_content'], ['UTM Term', 'utm_term'], ['Keyword', 'cluster'],
   ['solicitacao_id', 'solicitacao_id'], ['interesse_confirmado', 'interesse_confirmado'],
+  ['data_confirmacao', 'confirmado_em'],
   ['Faturamento', 'faturamento'], ['Funcionários', 'funcionarios'], ['Site', 'site'],
   ['Como conheceu', 'como_conheceu'], ['Formulário', 'formulario'],
-  ['Confirmado em', 'confirmado_em'], ['Consentimento em', 'consentimento_em'],
+  ['Consentimento em', 'consentimento_em'],
   ['Página', 'page_path'], ['Origem', 'referrer'], ['gclid', 'gclid'],
   ['gbraid', 'gbraid'], ['wbraid', 'wbraid'],
 ];
 const COL_ID = 16;
 const COL_INTERESSE = 17;
-const COL_CONFIRMADO_EM = 23;
+const COL_CONFIRMADO_EM = 18;
 
 /** Execute uma vez. Cria a senha, completa o cabeçalho e manda um email de teste. */
 function configurar() {

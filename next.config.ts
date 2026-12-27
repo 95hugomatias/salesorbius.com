@@ -17,12 +17,6 @@ const nextConfig: NextConfig = {
         destination: "https://www.salesorbius.com/:path*",
         permanent: true,
       },
-      // Página antiga do Sales Signal → site do produto (as páginas de privacidade continuam aqui)
-      {
-        source: "/sales-signal",
-        destination: "https://salessignal.com.br/",
-        permanent: false,
-      },
     ];
   },
 };

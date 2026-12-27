@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { salesSignalUrl } from "@/lib/sales-signal";
+import { SALES_SIGNAL_URL } from "@/lib/sales-signal";
 
 const links = [
   { href: "/#sobre", label: "Sobre" },
@@ -101,7 +101,7 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href={salesSignalUrl("menu")}
+            href={SALES_SIGNAL_URL}
             target="_blank"
             rel="noopener"
             className="whitespace-nowrap text-white/70 text-sm font-medium hover:text-white transition-colors duration-300"
@@ -153,7 +153,7 @@ export function Navbar() {
             </Link>
           ))}
           <a
-            href={salesSignalUrl("menu")}
+            href={SALES_SIGNAL_URL}
             target="_blank"
             rel="noopener"
             onClick={() => setMenuOpen(false)}

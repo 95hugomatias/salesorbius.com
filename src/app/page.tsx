@@ -2,7 +2,6 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Simulador } from "@/components/Simulador";
 import { VendedorSaiu } from "@/components/VendedorSaiu";
-import { SalesSignal } from "@/components/SalesSignal";
 import { Reenquadramento } from "@/components/Reenquadramento";
 import { Metodo } from "@/components/Metodo";
 import { Sobre } from "@/components/Sobre";
@@ -19,7 +18,6 @@ export default function Home() {
         <Hero />
         <Simulador />
         <VendedorSaiu />
-        <SalesSignal />
         <Reenquadramento />
         <Metodo />
         <Sobre />

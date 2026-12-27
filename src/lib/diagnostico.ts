@@ -5,6 +5,7 @@ export const DORES = [
   "Perdemos um vendedor e sentimos no faturamento",
   "Investimos em feira e poucos contatos avançam",
   "Queremos crescer e o comercial não acompanha",
+  "Enviamos orçamentos e o cliente não responde",
   "Outro problema",
 ] as const;
 

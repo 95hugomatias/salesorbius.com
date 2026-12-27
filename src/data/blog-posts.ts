@@ -1029,7 +1029,7 @@ Com os critérios escritos em uma página, monte a [lista de empresas para prosp
   {
     slug: "funil-vendas-industrial",
     titleTag: "Funil de Vendas Industrial: Como Montar o Seu [2026]",
-    metaDescription: "Guia completo para montar um funil de vendas B2B industrial. Etapas, qualificação, conversão e exemplos reais.",
+    metaDescription: "Guia completo para montar um funil de vendas B2B industrial. Etapas, qualificação, conversão e exemplos práticos.",
     h1: "Funil de Vendas Industrial: Como Montar o Seu",
     category: "Funil de Vendas",
     cluster: "funil",

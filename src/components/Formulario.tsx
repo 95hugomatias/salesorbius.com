@@ -38,7 +38,7 @@ const funcionariosOptions = [
 
 const comoConheceuOptions = [
   "Indicação",
-  "E-mail",
+  "Email",
   "Redes Sociais (Instagram, Facebook, Youtube)",
   "Pesquisa no Google",
   "LinkedIn",
@@ -64,7 +64,7 @@ const setorOptions = [
 
 function validateEmail(email: string): string | null {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) return "E-mail inválido.";
+  if (!emailRegex.test(email)) return "Email inválido.";
   return null;
 }
 
@@ -486,7 +486,7 @@ export function Formulario() {
                   type="email"
                   name="email"
                   required
-                  placeholder="E-mail *"
+                  placeholder="Email *"
                   onChange={() => {
                     if (errors.email) setErrors((p) => ({ ...p, email: "" }));
                   }}
@@ -522,11 +522,11 @@ export function Formulario() {
                   />
                   <span className="text-navy/50 text-xs leading-relaxed">
                     Ao enviar este formulário, autorizo a Salesorbius a entrar em contato
-                    comigo por telefone, e-mail ou WhatsApp para fins exclusivamente
+                    comigo por telefone, email ou WhatsApp para fins exclusivamente
                     comerciais. Seus dados não serão compartilhados com terceiros e
                     serão tratados conforme a Lei Geral de Proteção de Dados (LGPD —
                     Lei nº 13.709/2018). Você pode solicitar a exclusão dos seus dados
-                    a qualquer momento pelo e-mail contato@salesorbius.com.
+                    a qualquer momento pelo email contato@salesorbius.com.
                   </span>
                 </label>
                 {errors.lgpd && <p className={errorClass}>{errors.lgpd}</p>}

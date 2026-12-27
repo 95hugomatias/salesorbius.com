@@ -3,10 +3,10 @@
 import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSection";
 
 const ciclo = [
-  { step: "01", title: "Abre vaga", description: "Vendas fracas. Reflexo: contratar mais um representante." },
-  { step: "02", title: "Sem processo", description: "Sem CRM, sem cadência, sem critério de qualificação." },
-  { step: "03", title: "Não bate meta", description: "6 meses tentando do jeito dele. Frustração dos dois lados." },
-  { step: "04", title: "Sai. Repete.", description: "Você volta ao início. Custo sobe. Crescimento emperra." },
+  { step: "01", title: "Abre a vaga", description: "A venda cai e você contrata mais um representante." },
+  { step: "02", title: "Começa do zero", description: "Ele chega e ninguém sabe dizer quais clientes atender primeiro nem quando cobrar um orçamento." },
+  { step: "03", title: "Não bate a meta", description: "Passa seis meses tentando do jeito dele, e a venda continua onde estava." },
+  { step: "04", title: "Vai embora", description: "Ele sai, você abre a vaga de novo e perde mais seis meses." },
 ];
 
 export function Reenquadramento() {
@@ -15,15 +15,14 @@ export function Reenquadramento() {
       <div className="mx-auto max-w-5xl px-6">
         <AnimatedSection>
           <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.2] text-navy mb-4 text-center max-w-[720px] mx-auto">
-            Sabe qual o erro que quase toda indústria comete? Tentar resolver
-            vendas{" "}
-            <em className="italic font-bold">contratando mais gente</em>.
+            Contratar mais um vendedor não resolve se ninguém{" "}
+            <em className="italic font-bold">retoma os orçamentos</em>.
           </h2>
         </AnimatedSection>
 
         <AnimatedSection delay={0.1}>
           <p className="text-navy/50 text-base font-medium text-center mb-16 max-w-[480px] mx-auto">
-            O ciclo se repete porque o problema não é o vendedor — é a falta de processo.
+            Sem processo, o próximo vendedor vai travar no mesmo lugar.
           </p>
         </AnimatedSection>
 
@@ -58,12 +57,13 @@ export function Reenquadramento() {
         <AnimatedSection delay={0.4}>
           <div className="border border-navy/8 rounded-2xl p-8 md:p-10 bg-navy/[0.02] text-center max-w-[640px] mx-auto">
             <div className="text-[#E05718] text-xs font-bold tracking-widest uppercase mb-4">
-              A saída do ciclo
+              Antes de abrir a vaga
             </div>
             <p className="text-navy/75 text-base md:text-lg leading-relaxed font-medium">
-              As indústrias que crescem com consistência fizeram na ordem certa:{" "}
-              <strong className="text-navy font-bold">montaram o processo antes de contratar.</strong>{" "}
-              Definiram como um lead entra, é qualificado e vira proposta. Depois colocaram pessoas pra rodar.
+              Eu começo pelo caminho do orçamento: quem responde o pedido de cotação, em quanto tempo e quando volta a
+              falar com o cliente.{" "}
+              <strong className="text-navy font-bold">Com isso definido, vale contratar.</strong>{" "}
+              O vendedor novo já chega sabendo o que fazer.
             </p>
           </div>
         </AnimatedSection>

@@ -37,11 +37,11 @@ export const blogPosts: BlogPost[] = [
     isPillar: true,
     internalLinks: ["funil-vendas-industrial", "equipe-comercial-industria", "metricas-gestao-comercial-industria", "crm-ferramentas-industrias", "outbound-industrial", "cold-call-industrias", "email-prospeccao-b2b", "cadencia-prospeccao-b2b", "linkedin-vendas-industria", "prospeccao-ativa-b2b", "icp-industria", "feiras-industriais-funil", "marketing-digital-industrias"],
     date: "2026-03-26",
-    updated: "2026-12-23",
+    updated: "2026-12-27",
     published: true,
-    content: `A maioria das indústrias brasileiras vende por indicação. Funciona — até parar de funcionar. Quando o telefone para de tocar, não existe plano B. Não existe pipeline, não existe previsibilidade, não existe processo.
+    content: `Muita indústria vende por indicação, e vende bem, até o mês em que o telefone para de tocar. Aí ela descobre que não tem uma lista de empresas para procurar, nem sabe quais orçamentos antigos valem um retorno.
 
-Este guia mostra como montar um processo de prospecção B2B estruturado para indústrias, do zero, com canais, ferramentas e exemplos práticos.
+Este guia mostra como montar a prospecção B2B de uma indústria do zero: que empresas procurar, por qual canal, o que escrever e quando voltar a falar.
 
 ## O que é prospecção B2B?
 
@@ -49,24 +49,20 @@ Prospecção B2B é o trabalho de identificar empresas que podem comprar de voc�
 
 Uma indústria B2B é a que vende para outras empresas, e não para o consumidor final. Entram aí o fabricante de embalagens que atende marcas de alimentos, a usinagem que fornece para montadoras e a química que abastece outras fábricas.
 
-Prospectar nesse mercado é diferente de prospectar no varejo. O ciclo de venda é mais longo, o ticket é mais alto e a decisão passa por mais gente: compras, engenharia, produção e diretoria. Por isso o processo precisa ser:
+Vender nesse mercado leva mais tempo do que no varejo. O pedido é maior e a decisão passa por mais gente: compras, engenharia, produção e diretoria. Isso muda o jeito de prospectar:
 
-- **Direcionado** — você não prospecta "todo mundo", mas empresas com perfil específico
-- **Multicanal** — combina email, LinkedIn, telefone e até visitas presenciais
-- **Persistente** — o decisor industrial raramente responde no primeiro contato
-- **Baseado em valor** — a abordagem precisa mostrar que você entende o problema dele
+- Você procura empresas com um perfil definido, e deixa de fora as que não teriam como comprar.
+- Email, telefone, LinkedIn e visita se completam. Quem ignora um pode responder no outro.
+- O comprador raramente responde no primeiro contato, então os próximos já precisam estar marcados.
+- A conversa começa por um problema da fábrica dele. O seu catálogo vem depois.
 
 A prospecção termina quando a empresa certa aceita conversar. Dali em diante, a oportunidade segue pelas etapas do [funil de vendas industrial](/blog/funil-vendas-industrial).
 
 ## Por que a indústria precisa de prospecção ativa?
 
-A dependência de indicação cria três problemas graves:
+Quem vive só de indicação não escolhe quando o próximo cliente aparece nem de que tamanho ele é. Com o tempo, poucos clientes passam a responder pela maior parte do faturamento, e a saída de um deles já desequilibra o ano.
 
-1. **Imprevisibilidade de receita** — você não controla quando o próximo cliente aparece
-2. **Concentração de carteira** — poucos clientes representam a maior parte do faturamento
-3. **Vulnerabilidade competitiva** — quando o concorrente prospecta e você não, ele chega primeiro
-
-Prospecção ativa significa ir atrás do cliente certo, na hora certa, com a mensagem certa. Em vez de esperar o telefone tocar, você cria oportunidades de forma sistemática.
+Enquanto isso, o concorrente que prospecta conversa com empresas que nunca ouviram falar de você. Na prospecção ativa, você também entra nessa conversa: escolhe as empresas, faz o primeiro contato e volta a falar na data marcada.
 
 ## Prospecção ativa x prospecção passiva
 
@@ -90,66 +86,59 @@ São sete passos: definir o perfil de cliente, montar a lista, escolher os canai
 
 ### Passo 1: Defina seu ICP (Perfil de Cliente Ideal)
 
-Antes de prospectar qualquer empresa, você precisa saber exatamente quem é seu cliente ideal. No setor industrial, os critérios mais comuns são:
+ICP é a sigla em inglês para perfil de cliente ideal: a descrição das empresas que mais têm motivo para comprar de você. Na indústria, ele costuma responder a estas perguntas:
 
-- **Segmento** — Metalurgia, plásticos, alimentos, químico, têxtil?
-- **Porte** — Faturamento anual, número de funcionários
-- **Localização** — Região, polo industrial, proximidade logística
-- **Cargo do decisor** — Diretor industrial, gerente de compras, sócio?
-- **Dor principal** — O que faz essa empresa precisar do que você vende?
-- **Gatilho de compra** — Expansão, troca de fornecedor, nova linha de produção?
+- **Segmento:** metalurgia, plásticos, alimentos, químico, têxtil?
+- **Porte:** quantos funcionários e que faturamento?
+- **Localização:** em que região ou polo o frete ainda compensa?
+- **Quem decide:** diretor industrial, gerente de compras ou sócio?
+- **Problema:** o que faz essa empresa precisar do que você vende?
+- **Momento:** ela está ampliando a fábrica, trocando de fornecedor ou lançando uma linha?
 
-Quanto mais específico o ICP, menor o desperdício de tempo e maior a taxa de conversão. Veja um exemplo preenchido em [como definir o ICP na indústria](/blog/icp-industria).
+Com um perfil bem definido, o vendedor gasta menos tempo com empresa que nunca compraria. Veja um exemplo preenchido em [como definir o ICP na indústria](/blog/icp-industria).
 
 ### Passo 2: Monte a lista de empresas
 
 Com o perfil definido, procure as empresas que se encaixam nele. Boas fontes para a indústria:
 
-- **Orçamentos perdidos e clientes inativos** — comece por aqui, porque essas empresas já conhecem você
-- **CNAE** — o código de atividade permite filtrar empresas por segmento e cidade em bases de CNPJ
-- **Sindicatos e associações do setor** — muitos publicam a relação de associados
-- **Lista de expositores de feiras** — costuma ficar no site do evento
-- **LinkedIn** — para achar o nome e o cargo de quem decide
+- **Orçamentos perdidos e clientes inativos:** comece por aqui, porque essas empresas já conhecem você
+- **CNAE:** o código de atividade permite filtrar empresas por segmento e cidade em bases de CNPJ
+- **Sindicatos e associações do setor:** muitos publicam a relação de associados
+- **Lista de expositores de feiras:** costuma ficar no site do evento
+- **LinkedIn:** serve para achar o nome e o cargo de quem decide
 
 Para cada empresa, anote pelo menos dois contatos, por exemplo compras e engenharia. Se um não responder, você ainda tem outra porta de entrada. E prefira uma lista curta e conferida: telefone errado e contato que já saiu da empresa consomem o tempo que era para conversar. O roteiro completo está em [como montar uma lista de empresas para prospectar](/blog/lista-empresas-prospeccao).
 
 ### Passo 3: Escolha seus canais de prospecção
 
-Na indústria B2B brasileira, os canais que funcionam são:
+Você não precisa usar todos ao mesmo tempo. Comece com dois que a sua equipe consiga manter toda semana.
 
 #### Email frio
 
-O canal mais escalável. Funciona bem quando o email é curto, personalizado e relevante. A regra de ouro: **o email não vende — ele agenda uma conversa**.
+É o canal que alcança mais empresas com menos horas da equipe. O objetivo do primeiro email é marcar uma conversa, então deixe preço e catálogo para depois.
 
-Boas práticas:
-- Máximo 5 linhas no primeiro email
-- Mencione algo específico sobre a empresa do lead
-- CTA claro: "Faz sentido conversarmos 15 minutos esta semana?"
-- Use domínio separado para não comprometer o principal
+- Escreva no máximo cinco linhas
+- Cite algo específico da empresa, como uma linha nova ou uma ampliação
+- Termine com uma pergunta fácil de responder: "Faz sentido conversarmos 15 minutos esta semana?"
+- Envie por um domínio separado, para não arriscar o domínio principal
 
 #### LinkedIn
 
-O segundo canal mais efetivo. O LinkedIn funciona especialmente bem para alcançar diretores e gerentes que não respondem email.
+Ajuda a chegar em diretores e gerentes que não respondem email. Vá devagar:
 
-A sequência que funciona:
-1. Pedido de conexão com nota personalizada (sem vender)
-2. Após aceitar, mensagem de contexto (sem vender)
-3. Terceira mensagem com proposta de valor + CTA
+1. Peça a conexão com uma nota curta, sem vender
+2. Depois do aceite, conte por que escolheu aquela empresa
+3. Só na terceira mensagem fale do que você faz e proponha uma conversa
 
 #### Telefone (cold call)
 
-Ainda funciona na indústria, especialmente como follow-up. O decisor industrial é mais receptivo ao telefone do que executivos de tecnologia, por exemplo.
-
-Use o telefone para:
-- Follow-up após emails sem resposta
-- Primeiro contato com empresas menores
-- Qualificação rápida de interesse
+O telefone continua útil na indústria, principalmente depois de um email sem resposta. Também serve para o primeiro contato com empresas menores, em que o dono costuma estar por perto, e para descobrir logo quem cuida da compra.
 
 Veja o [roteiro de cold call para indústria](/blog/cold-call-industrias), da recepção ao próximo passo.
 
 #### Feiras e eventos
 
-Feiras industriais são uma mina de ouro para prospecção — se você tiver processo. O erro mais comum é coletar cartões e nunca fazer follow-up estruturado.
+Na feira, o comprador está ali para conhecer fornecedor. O problema aparece na volta: os cartões ficam na gaveta e ninguém liga. Antes do evento, defina quem vai procurar cada contato e em quantos dias.
 
 ### Passo 4: Monte sua cadência de prospecção
 
@@ -157,59 +146,57 @@ Cadência é a sequência de contatos que você faz com cada empresa: em que dia
 
 ### Passo 5: Use as ferramentas certas
 
-Você não precisa de uma stack cara para começar. O mínimo viável:
+Dá para começar com poucas ferramentas:
 
 | Necessidade | Ferramenta | Investimento |
 |-------------|-----------|-------------|
-| Encontrar leads | LinkedIn Sales Navigator | ~R$ 400/mês |
+| Encontrar empresas e contatos | LinkedIn Sales Navigator | ~R$ 400/mês |
 | Encontrar emails | Apollo.io | Grátis (limite) a $49/mês |
-| Enviar cadências | Lemlist ou Instantly | $30-60/mês |
-| Gerenciar pipeline | HubSpot CRM | Grátis |
+| Enviar as mensagens da cadência | Lemlist ou Instantly | $30-60/mês |
+| Acompanhar as oportunidades | HubSpot CRM | Grátis |
 | Agendar reuniões | Cal.com | Grátis |
 
 Se usar as versões gratuitas onde elas existem, o custo mensal fica no Sales Navigator e na ferramenta de envio. Os preços mudam, então confira no site de cada uma antes de contratar.
 
 ### Passo 6: Escreva mensagens que geram resposta
 
-O maior erro na prospecção industrial é mandar mensagens genéricas. "Somos uma empresa líder em soluções..." não funciona.
+"Somos uma empresa líder em soluções..." poderia ter sido escrito por qualquer fornecedor, e o comprador apaga. Um bom email frio tem cinco partes:
 
-O que funciona:
+1. **Assunto:** curto, do jeito que você escreveria para um colega
+2. **Primeira frase:** algo que você viu sobre a empresa
+3. **Problema:** uma frase sobre a dificuldade que você resolve
+4. **Prova:** um resultado real em uma empresa parecida
+5. **Pergunta final:** simples, para a pessoa responder em uma linha
 
-**Estrutura do email frio que converte:**
+**Um modelo para preencher:**
 
-1. **Linha de assunto** — Curta, específica, sem parecer marketing
-2. **Primeira frase** — Observação sobre a empresa do lead (mostra que você pesquisou)
-3. **Problema** — Uma frase sobre a dor que você resolve
-4. **Prova** — Um resultado concreto com empresa similar
-5. **CTA** — Pergunta simples que facilita a resposta
-
-**Exemplo prático:**
-
-> *Assunto: [Nome da Empresa] — uma pergunta sobre fornecedores*
+> *Assunto: pergunta sobre os fornecedores da [Empresa]*
 >
 > *Olá [Nome],*
 >
-> *Vi que a [Empresa] está expandindo a linha de [produto]. Normalmente, quando indústrias nesse momento buscam [o que você vende], enfrentam [problema específico].*
+> *Vi que a [Empresa] está expandindo a linha de [produto]. Nessa fase, costuma aparecer [problema específico]. Isso acontece aí?*
 >
-> *Ajudamos a [empresa similar] a resolver isso em [prazo], com [resultado concreto].*
+> *Resolvemos isso na [empresa parecida] em [prazo], e o resultado foi [resultado real].*
 >
-> *Faz sentido trocarmos 15 minutos esta semana?*
+> *Podemos falar 15 minutos esta semana?*
 
 Há outros [modelos de email de prospecção B2B](/blog/email-prospeccao-b2b), separados para compras e engenharia.
 
 ### Passo 7: Meça e otimize
 
-Sem métricas, você não sabe o que está funcionando. Os KPIs essenciais:
+Anote estes números toda semana. As metas são um ponto de partida; depois de dois ou três meses, compare com o seu próprio histórico.
 
-- **Taxa de abertura de email** — Meta: acima de 50%
-- **Taxa de resposta** — Meta: acima de 5%
-- **Taxa de conversão (resposta → reunião)** — Meta: acima de 30%
-- **Reuniões agendadas por semana** — Meta: 2-3 para começar
-- **Custo por reunião agendada** — Divida o investimento total pelo número de reuniões
+| O que medir | Meta para começar |
+|---|---|
+| Emails abertos | Acima de 50% |
+| Emails respondidos | Acima de 5% |
+| Respostas que viram reunião | Acima de 30% |
+| Reuniões marcadas por semana | 2 a 3 |
+| Custo por reunião | Investimento total dividido pelo número de reuniões |
 
-Se a taxa de abertura está baixa, o problema está no assunto. Se abrem mas não respondem, o problema está na mensagem. Se respondem mas não agendam, o problema está no CTA ou na qualificação.
+Se pouca gente abre, mexa no assunto. Se abrem e não respondem, reescreva a mensagem. Se respondem e não marcam reunião, reveja o convite do final ou o perfil das empresas da lista.
 
-Depois que a reunião acontece, os números que importam são outros: propostas, conversão e ciclo de venda. Eles estão no artigo sobre [indicadores comerciais para indústrias](/blog/metricas-gestao-comercial-industria).
+Depois que a reunião acontece, passe a acompanhar as propostas enviadas, quantas viram pedido e quanto tempo isso leva. Esses números estão no artigo sobre [indicadores comerciais para indústrias](/blog/metricas-gestao-comercial-industria).
 
 ## Exemplo de cadência de prospecção B2B
 
@@ -260,9 +247,9 @@ Com um ou dois vendedores, um bloco fixo na agenda já resolve o começo. Com ma
 
 ## Como a Salesorbius ajuda
 
-Na Salesorbius, montamos o processo de prospecção completo para indústrias B2B: definição de ICP, construção de listas, cadências multicanal, scripts personalizados e acompanhamento de métricas.
+Eu, Hugo Matias, monto esse processo junto com a equipe da indústria: escolho com você o perfil de cliente e a lista de empresas, escrevo as mensagens, defino a cadência e acompanho os números com o time.
 
-O resultado é um pipeline previsível de oportunidades, sem depender de indicação.
+No mês em que a indicação falta, sua equipe sabe para quem ligar.
 
 ## Próximos passos
 
@@ -277,7 +264,7 @@ Com a prospecção rodando, estes artigos cobrem o que vem depois:
 
 ---
 
-*Quer estruturar a prospecção da sua indústria? [Agende um diagnóstico gratuito](/#formulario) e descubra onde estão as oportunidades no seu comercial.*`,
+*Quer estruturar a prospecção da sua indústria? [Agende um diagnóstico gratuito](/#formulario) e veja por onde começar.*`,
     faq: [
       {
         question: "O que é prospecção B2B?",

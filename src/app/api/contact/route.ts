@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     // Email format validation
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
-        { error: "E-mail inválido." },
+        { error: "Email inválido." },
         { status: 400 }
       );
     }

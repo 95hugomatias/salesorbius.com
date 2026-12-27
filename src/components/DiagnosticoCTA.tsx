@@ -10,7 +10,7 @@ const itens = [
         <path d="M9 5v4l2.5 2.5" stroke="#E05718" strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
-    text: "45 minutos. Sem apresentação genérica, sem pitch de vendas.",
+    text: "Leva 45 minutos, e quem conversa com você sou eu.",
   },
   {
     icon: (
@@ -18,7 +18,7 @@ const itens = [
         <path d="M3 9h12M9 3l6 6-6 6" stroke="#E05718" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    text: "A gente mapeia de onde vêm seus clientes e por que isso limita o crescimento.",
+    text: "Começo perguntando de onde vêm seus clientes hoje.",
   },
   {
     icon: (
@@ -26,7 +26,7 @@ const itens = [
         <path d="M2 14l4-4 3 3 5-6 2 2" stroke="#E05718" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    text: "Identifica onde o pipeline trava e quanto isso representa em receita perdida por trimestre.",
+    text: "Depois sigo com você o caminho de um orçamento até achar onde ele para e quanto dinheiro fica ali.",
   },
   {
     icon: (
@@ -34,7 +34,7 @@ const itens = [
         <path d="M4 9l4 4 6-6" stroke="#E05718" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    text: "Você sai com clareza sobre o que precisa mudar primeiro pra ver resultado rápido.",
+    text: "No fim, digo o que eu arrumaria primeiro.",
   },
 ];
 
@@ -52,7 +52,7 @@ export function DiagnosticoCTA() {
 
         <AnimatedSection delay={0.1}>
           <p className="text-white/45 text-base font-medium mb-14 max-w-[460px] mx-auto">
-            Mesmo que você decida seguir sozinho depois, essa conversa vai te dar uma visão que a maioria dos donos de indústria nunca teve.
+            Mesmo que você siga sozinho, sai sabendo onde seus orçamentos param.
           </p>
         </AnimatedSection>
 

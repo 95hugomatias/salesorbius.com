@@ -5,27 +5,24 @@ import { AnimatedSection, StaggerContainer, StaggerItem } from "./AnimatedSectio
 const etapas = [
   {
     numero: "01",
-    prazo: "Semanas 1–2",
-    titulo: "Diagnóstico e Construção do ICP",
+    prazo: "Semanas 1 e 2",
+    titulo: "Descobrir quem compra melhor de você",
     descricao:
-      "Antes de prospectar qualquer um, a gente entende quem são seus melhores compradores — não só quem compra, mas quem compra com mais facilidade e tem resultados de verdade. Mapeamos padrões: setor, porte, perfil decisor, gatilhos de compra. O resultado é um ICP documentado que guia toda a prospecção.",
-    entregas: ["Mapeamento dos melhores compradores", "ICP documentado", "Lista de alvos prioritários"],
+      "Antes de procurar cliente novo, olho os que você já tem: quem compra com facilidade, quem paga bem e quem dá trabalho. Daí sai a lista de empresas para procurar primeiro.",
   },
   {
     numero: "02",
-    prazo: "Semanas 3–6",
-    titulo: "Montagem e Operacionalização da Equipe",
+    prazo: "Semanas 3 a 6",
+    titulo: "Montar o processo e treinar o time",
     descricao:
-      "Com o ICP definido, montamos a estrutura que vai fazer o processo rodar. CRM configurado pro ciclo de venda da sua indústria, playbook com cada etapa documentada, cadências de prospecção ativas no LinkedIn, e-mail e WhatsApp, e treinamento do time no novo processo.",
-    entregas: ["CRM configurado", "Playbook completo", "Cadências ativas", "Treinamento do time"],
+      "Configuro o CRM do jeito que a sua indústria vende e deixo escrito o que fazer em cada fase, do pedido de cotação ao retorno. Depois treino o time, que começa a procurar as empresas da lista por email, WhatsApp e LinkedIn.",
   },
   {
     numero: "03",
-    prazo: "Semanas 7–12",
-    titulo: "Otimização do Funil",
+    prazo: "Semanas 7 a 12",
+    titulo: "Corrigir onde a venda trava",
     descricao:
-      "Com o funil rodando, analisamos cada etapa: onde os leads travam, o que atrasa o fechamento, quais abordagens convertem mais. Ajustamos cadências, scripts e critérios de qualificação com base no que os dados mostram. E treinamos o time nas lacunas que aparecem na prática.",
-    entregas: ["Análise de conversão por etapa", "Ajustes de cadência e script", "Treinamento contínuo"],
+      "Com o time usando o processo, vejo em que ponto os orçamentos param e o que atrasa o pedido. Ajusto as mensagens e os prazos de retorno, e treino o time de novo no que ainda estiver difícil.",
   },
 ];
 
@@ -44,10 +41,10 @@ export function Metodo() {
             </div>
             <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.2] text-navy">
               Método{" "}
-              <em className="italic font-bold">Sales Orbius</em>
+              <em className="italic font-bold">Salesorbius</em>
             </h2>
             <p className="text-navy/50 text-base font-medium mt-4 max-w-[480px] mx-auto">
-              Três etapas em 90 dias. Do diagnóstico ao funil otimizado e rodando.
+              São três etapas em 90 dias.
             </p>
           </div>
         </AnimatedSection>
@@ -79,23 +76,9 @@ export function Metodo() {
                   <h3 className="text-navy font-bold text-lg leading-snug mb-4">
                     {etapa.titulo}
                   </h3>
-                  <p className="text-navy/60 text-sm leading-relaxed font-medium mb-6 flex-1">
+                  <p className="text-navy/60 text-sm leading-relaxed font-medium flex-1">
                     {etapa.descricao}
                   </p>
-
-                  {/* Deliverables */}
-                  <div className="space-y-2 pt-5 border-t border-navy/6">
-                    {etapa.entregas.map((entrega) => (
-                      <div key={entrega} className="flex items-center gap-2.5">
-                        <div className="w-4 h-4 rounded-full bg-[#E05718]/10 flex items-center justify-center flex-shrink-0">
-                          <svg width="8" height="8" viewBox="0 0 8 8" fill="none">
-                            <path d="M1.5 4l2 2 3-3" stroke="#E05718" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-                          </svg>
-                        </div>
-                        <span className="text-navy/50 text-xs font-semibold">{entrega}</span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
               </div>

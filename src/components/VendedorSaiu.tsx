@@ -73,10 +73,10 @@ export function VendedorSaiu() {
         <p aria-live="polite" className="mt-9 min-h-[4.5em] max-w-[56ch] text-lg leading-relaxed text-white/85 md:min-h-[3em]">
           {processo
             ? saiu
-              ? "Ele saiu, e a informação ficou. CRM preenchido, cadências ativas, leads não somem. O processo é da fábrica, não do vendedor."
+              ? "Ele saiu, e quem entrar continua de onde ele parou. O processo é da fábrica, não do vendedor."
               : "Tudo fica registrado na empresa. Clique em “Ele pediu demissão” e veja o que acontece."
             : saiu
-              ? "Relacionamentos, contatos e pipeline foram junto. O faturamento sente no trimestre seguinte. Agora troque para “Com processo”."
+              ? "Os contatos e os orçamentos em aberto foram com ele. O faturamento sente no trimestre seguinte. Agora troque para “Com processo”."
               : "Tudo fica com o vendedor. Clique em “Ele pediu demissão” e veja o que acontece."}
         </p>
       </div>

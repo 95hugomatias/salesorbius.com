@@ -9,7 +9,7 @@ export function Hero() {
         </h1>
         <div>
           <p className="mb-6 max-w-[42ch] text-base leading-relaxed text-white/75 md:text-lg">
-            A gente ajuda indústrias como a sua a vender todo mês com previsibilidade, sem ficar refém de uma
+            Eu ajudo indústrias como a sua a vender todo mês com previsibilidade, sem ficar refém de uma
             pessoa ou esperando o telefone tocar.
           </p>
           <a href="#simulador" className="inline-flex min-h-12 items-center rounded-full bg-[#c9480d] px-7 py-3 text-base font-bold text-white transition-colors hover:bg-[#b03d08] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffad83]">

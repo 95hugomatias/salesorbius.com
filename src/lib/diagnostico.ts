@@ -164,7 +164,7 @@ export function validar(dados: DadosDiagnostico): Erros {
   }
   const digits = dados.telefone.replace(/\D/g, "");
   if (!/^\d{10,11}$/.test(digits) || dados.telefone.length > 24) erros.telefone = "Informe seu WhatsApp com DDD (10 ou 11 números).";
-  if (dados.email && (dados.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email))) erros.email = "Confira o e-mail ou deixe o campo vazio.";
+  if (dados.email && (dados.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(dados.email))) erros.email = "Confira o email ou deixe o campo vazio.";
   if (!(PAPEIS as readonly string[]).includes(dados.papelComercial)) erros.papelComercial = "Selecione seu papel no comercial.";
   if (!(EQUIPES as readonly string[]).includes(dados.equipeComercial)) erros.equipeComercial = "Selecione quantas pessoas atuam em vendas.";
   if (!(DORES as readonly string[]).includes(dados.desafio)) erros.desafio = "Selecione a situação mais próxima da sua operação.";

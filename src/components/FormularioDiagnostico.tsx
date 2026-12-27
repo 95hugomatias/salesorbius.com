@@ -209,7 +209,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
         <div><label htmlFor="diagnostico-nome" className="font-medium">Nome *</label><input {...accessibility("nome")} className={input} autoComplete="name" maxLength={160} required />{error("nome")}</div>
         <div className="grid gap-5 sm:grid-cols-2">
           <div><label htmlFor="diagnostico-telefone" className="font-medium">WhatsApp *</label><input {...accessibility("telefone")} className={input} type="tel" autoComplete="tel-national" inputMode="tel" placeholder="DDD + número" maxLength={24} required />{error("telefone")}</div>
-          <div><label htmlFor="diagnostico-email" className="font-medium">E-mail <span className="font-normal text-[#505867]">— opcional</span></label><input {...accessibility("email")} className={input} type="email" autoComplete="email" maxLength={254} />{error("email")}</div>
+          <div><label htmlFor="diagnostico-email" className="font-medium">Email <span className="font-normal text-[#505867]">(opcional)</span></label><input {...accessibility("email")} className={input} type="email" autoComplete="email" maxLength={254} />{error("email")}</div>
         </div>
       <div>
         <label htmlFor="diagnostico-lgpd" className="flex items-start gap-3 text-sm leading-relaxed"><input {...accessibility("lgpd")} type="checkbox" required disabled={sending} className="mt-1 h-5 w-5 shrink-0 accent-[#b83e09]" /><span>Autorizo a Salesorbius a usar os dados informados para avaliar minha solicitação e entrar em contato sobre o diagnóstico. *</span></label>

@@ -11,7 +11,7 @@ import { PassosFormulario } from "./PassosFormulario";
 const PASSOS: { titulo: string; campos: Campo[] }[] = [
   { titulo: "Seu comercial hoje", campos: ["desafio", "equipeComercial", "papelComercial"] },
   { titulo: "Sua indústria", campos: ["setor", "empresa"] },
-  { titulo: "Para onde respondemos", campos: ["nome", "telefone", "email", "lgpd"] },
+  { titulo: "Para onde respondo", campos: ["nome", "telefone", "email", "lgpd"] },
 ];
 
 type Evento = "form_view" | "form_start" | "form_progress" | "form_error" | "form_submit_attempt" | "generate_lead";
@@ -183,7 +183,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
     <div><label htmlFor={`diagnostico-${key}`} className="font-medium">{label} *</label><select {...accessibility(key)} className={input} required defaultValue={defaultValue}><option value="" disabled>Selecione</option>{options.map(option => <option key={option} value={option}>{option}</option>)}</select>{error(key)}</div>
   );
 
-  if (sent) return <div role="status" className="rounded-2xl border border-green-700/30 bg-green-50 p-6"><h3 className="text-xl font-semibold">Recebemos sua solicitação.</h3><p className="mt-3 leading-relaxed">Nós vamos revisar as informações e entrar em contato pelo WhatsApp em até 24h. Se houver aderência, combinamos o melhor horário para o diagnóstico.</p><a href="/obrigado" className="mt-4 inline-block underline">Ver próximos passos</a></div>;
+  if (sent) return <div role="status" className="rounded-2xl border border-green-700/30 bg-green-50 p-6"><h3 className="text-xl font-semibold">Recebi sua solicitação.</h3><p className="mt-3 leading-relaxed">Leio suas respostas e chamo você no WhatsApp em até 24h para combinar o horário.</p><a href="/obrigado" className="mt-4 inline-block underline">Ver próximos passos</a></div>;
 
   return (
     <form ref={formRef} noValidate onSubmit={handleSubmit} onChange={event => change(event.target)} onBlur={event => progress(event.target)} className="relative space-y-8" aria-busy={sending}>
@@ -193,14 +193,14 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
       <PassosFormulario passo={passo} total={PASSOS.length} titulo={PASSOS[passo].titulo} />
       <fieldset data-passo={0} hidden={passo !== 0} disabled={sending} className="space-y-5 disabled:opacity-70">
         <legend className="sr-only">{PASSOS[0].titulo}</legend>
-        {variante.dor && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">A resposta já vem sugerida. Confira e ajuste para refletir a situação da sua empresa.</p>}
-        {select("desafio", "Qual situação mais se aproxima do comercial hoje?", DORES, variante.dor)}
-        {select("equipeComercial", "Quantas pessoas atuam diretamente em vendas?", EQUIPES)}
+        {variante.dor && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">Já deixei uma resposta marcada. Troque se não for o seu caso.</p>}
+        {select("desafio", "O que mais parece com a sua situação hoje?", DORES, variante.dor)}
+        {select("equipeComercial", "Quantas pessoas vendem na empresa?", EQUIPES)}
         {select("papelComercial", "Seu papel no comercial", PAPEIS)}
       </fieldset>
       <fieldset data-passo={1} hidden={passo !== 1} disabled={sending} className="space-y-5 disabled:opacity-70">
         <legend className="sr-only">{PASSOS[1].titulo}</legend>
-        {variante.setor && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">A resposta já vem sugerida. Confira e ajuste para refletir a situação da sua empresa.</p>}
+        {variante.setor && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">Já deixei uma resposta marcada. Troque se não for o seu caso.</p>}
         <div><label htmlFor="diagnostico-setor" className="font-medium">Setor da indústria *</label><input {...accessibility("setor")} className={input} defaultValue={variante.setor || ""} placeholder="Ex.: metalurgia, alimentos, equipamentos" maxLength={160} required />{error("setor")}</div>
         <div><label htmlFor="diagnostico-empresa" className="font-medium">Empresa *</label><input {...accessibility("empresa")} className={input} autoComplete="organization" maxLength={160} required />{error("empresa")}</div>
       </fieldset>
@@ -219,7 +219,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
       {message && <div role="alert" className="rounded-xl border border-red-700/30 bg-red-50 p-4 text-red-900">{message}</div>}
       <button type="submit" disabled={sending} className="min-h-12 w-full rounded-full bg-[#b83e09] px-6 py-4 text-base font-semibold text-white transition hover:bg-[#923007] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b83e09] disabled:cursor-wait disabled:opacity-60">{passo < PASSOS.length - 1 ? "Continuar" : sending ? "Enviando…" : variante.cta}</button>
       {passo > 0 && <button type="button" disabled={sending} onClick={() => formRef.current && irPara(formRef.current, passo - 1)} className="min-h-11 w-full cursor-pointer font-semibold text-[#505867] underline underline-offset-4">Voltar</button>}
-      <p className="text-sm leading-relaxed text-[#505867]">Nós respondemos pelo WhatsApp em até 24h. Usamos seus dados para avaliar a solicitação e entrar em contato sobre o diagnóstico.</p>
+      <p className="text-sm leading-relaxed text-[#505867]">Respondo pelo WhatsApp em até 24h. Seus dados são usados só para avaliar a solicitação e falar sobre o diagnóstico.</p>
     </form>
   );
 }

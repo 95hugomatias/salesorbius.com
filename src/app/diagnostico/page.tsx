@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { FormularioDiagnostico } from "@/components/FormularioDiagnostico";
+import { LinhaProducao } from "@/components/LinhaProducao";
+import Image from "next/image";
+import hugo from "@/assets/hugo-matias.jpg";
 import { getVariante } from "@/lib/diagnostico";
 
 export const metadata: Metadata = {
@@ -45,6 +48,8 @@ const perguntas = [
   ["Meu comercial é pequeno. Ainda faz sentido?", "Pode fazer sentido quando já existe alguém responsável por atender oportunidades e há volume suficiente para justificar organização comercial. O formulário e a validação pelo WhatsApp servem para confirmar essa aderência."],
   ["Já contratamos consultoria antes. O que será analisado aqui?", "Nós começamos pela operação atual: orçamentos abertos, forma de atendimento, histórico de retornos e rotina de gestão. A conversa parte do que sua equipe executa hoje."],
 ];
+// Etapa da linha que mais trava em cada tema de anúncio.
+const FOCO: Record<string, number> = { indicacao: 0, vendedor: 1, crescimento: 1, metalurgica: 2, crm: 2, feira: 3, orcamentos: 3 };
 const largura = "mx-auto max-w-6xl px-6";
 const titulo = "text-3xl font-bold leading-tight tracking-tight md:text-4xl";
 const botao = "inline-flex min-h-12 items-center justify-center rounded-full bg-[#b83e09] px-7 py-4 text-center text-base font-semibold text-white transition hover:bg-[#923007] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E05718]";
@@ -81,6 +86,10 @@ export default async function DiagnosticoPage({ searchParams }: {
               <div className="mt-8 border-t border-white/15 pt-6 text-sm text-white/75">Gratuito · Cerca de 45 minutos<br /><span className="mt-2 block">Com Hugo Matias</span></div>
             </aside>
           </div>
+        </section>
+
+        <section className="overflow-hidden bg-gradient-to-b from-[#080808] to-[#101a2a] pb-14" aria-label="Simulação de uma linha de cotações">
+          <LinhaProducao foco={FOCO[variante.slug]} />
         </section>
 
         <section className={`${largura} py-16 md:py-24`}>
@@ -125,8 +134,8 @@ export default async function DiagnosticoPage({ searchParams }: {
 
         <section className="bg-[#171d29] py-16 text-white md:py-20">
           <div className={`${largura} grid gap-8 md:grid-cols-[1fr_1.5fr]`}>
-            <div><p className="mb-4 text-sm text-[#ffad83]">Hugo Matias · Salesorbius</p><h2 className={titulo}>Quem conduz a conversa</h2></div>
-            <div className="space-y-5 text-lg leading-relaxed text-white/80"><p>Na Salesorbius, o diagnóstico é conduzido por Hugo Matias, com experiência em projetos comerciais para indústrias de equipamentos para academias.</p><p>O trabalho conecta captação, definição de cliente ideal, atendimento, playbook e gestão comercial à operação que os vendedores executam todos os dias.</p></div>
+            <div><p className="mb-4 text-sm text-[#ffad83]">Hugo Matias · Salesorbius</p><h2 className={titulo}>Quem conduz a conversa</h2><Image src={hugo} alt="Hugo Matias, da Salesorbius" placeholder="blur" sizes="(min-width: 1024px) 360px, 90vw" className="mt-8 h-auto w-full max-w-[360px] rounded-2xl" /></div>
+            <div className="space-y-5 text-lg leading-relaxed text-white/80"><p>Na Salesorbius, o diagnóstico é conduzido por Hugo Matias, com experiência em projetos comerciais para indústrias de equipamentos para academias.</p><p>Filho de um montador e de uma gerente contábil de indústria, começou em 2013 numa fábrica de painéis elétricos. De lá para cá, ligou, vendeu, contratou e treinou, em mais de 20 indústrias.</p><p>O trabalho conecta captação, definição de cliente ideal, atendimento, playbook e gestão comercial à operação que os vendedores executam todos os dias.</p></div>
           </div>
         </section>
 

@@ -1,11 +1,10 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Provocacao } from "@/components/Provocacao";
-import { CustoReal } from "@/components/CustoReal";
+import { Simulador } from "@/components/Simulador";
+import { VendedorSaiu } from "@/components/VendedorSaiu";
 import { Reenquadramento } from "@/components/Reenquadramento";
-import { OQueMuda } from "@/components/OQueMuda";
 import { Metodo } from "@/components/Metodo";
-import { QuemSomos } from "@/components/QuemSomos";
+import { Sobre } from "@/components/Sobre";
 import { DiagnosticoCTA } from "@/components/DiagnosticoCTA";
 import { Formulario } from "@/components/Formulario";
 import { ArtigosHome } from "@/components/ArtigosHome";
@@ -17,12 +16,11 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Provocacao />
-        <CustoReal />
+        <Simulador />
+        <VendedorSaiu />
         <Reenquadramento />
-        <OQueMuda />
         <Metodo />
-        <QuemSomos />
+        <Sobre />
         <DiagnosticoCTA />
         <Formulario />
         <ArtigosHome />

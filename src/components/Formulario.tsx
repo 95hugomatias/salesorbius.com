@@ -3,7 +3,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AnimatedSection } from "./AnimatedSection";
 import { guardarSolicitacao } from "@/lib/solicitacao";
+import { guardarConta, lerConta } from "@/lib/conta";
 import { CAMPO_ISCA, CampoIsca } from "./CampoIsca";
+import { ContaAnexada } from "./ContaAnexada";
+import { PassosFormulario } from "./PassosFormulario";
 
 const desafioOptions = [
   "Dependo de indicação para vender",
@@ -91,11 +94,13 @@ function phoneMask(value: string): string {
   return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
 }
 
+const PASSOS = ["Seu comercial hoje", "Sua indústria", "Para onde respondo"];
+
 const inputClass =
   "w-full border border-navy/15 bg-white text-navy placeholder:text-navy/35 px-6 py-4 rounded-full text-base font-medium transition-all duration-300 focus:border-navy focus:shadow-sm focus:outline-none";
 
 const selectClass =
-  "w-full border border-navy/15 bg-white text-navy px-6 py-4 rounded-full text-base font-medium transition-all duration-300 focus:border-navy focus:shadow-sm appearance-none focus:outline-none";
+  "w-full border border-navy/15 bg-white text-navy text-ellipsis pl-6 pr-12 py-4 rounded-full text-base font-medium transition-all duration-300 focus:border-navy focus:shadow-sm appearance-none focus:outline-none";
 
 const selectStyle = {
   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230f1a2b' d='M2 4l4 4 4-4'/%3E%3C/svg%3E")`,
@@ -110,6 +115,7 @@ export function Formulario() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [phone, setPhone] = useState("");
   const [lgpd, setLgpd] = useState(false);
+  const [passo, setPasso] = useState(0);
     const formRef = useRef<HTMLFormElement>(null);
   const viewedRef = useRef(false);
   const startedRef = useRef(false);
@@ -181,6 +187,28 @@ export function Formulario() {
     return errs;
   }
 
+  function irPara(form: HTMLFormElement, destino: number) {
+    setPasso(destino);
+    requestAnimationFrame(() => {
+      form.querySelector<HTMLElement>(`[data-passo="${destino}"] :is(input, select)`)?.focus();
+    });
+  }
+
+  // Confere só o passo na tela; os outros estão escondidos e não poderiam mostrar o aviso.
+  function passoValido(form: HTMLFormElement): boolean {
+    const area = form.querySelector(`[data-passo="${passo}"]`)!;
+    const campos = [...area.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")];
+    const invalido = campos.find((campo) => campo.required && !campo.checkValidity());
+    if (invalido) {
+      invalido.reportValidity();
+      return false;
+    }
+    const doPasso = Object.entries(validateAll(form)).filter(([nome]) => campos.some((campo) => campo.name === nome));
+    setErrors(Object.fromEntries(doPasso));
+    doPasso.forEach(([nome]) => track("form_error", { field_name: nome, error_type: "validation" }));
+    return doPasso.length === 0;
+  }
+
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -189,18 +217,9 @@ export function Formulario() {
     trackStart();
 
     const form = e.currentTarget;
-    const validationErrors = validateAll(form);
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-
-      Object.keys(validationErrors).forEach((field) => {
-        track("form_error", {
-          field_name: field,
-          error_type: "validation",
-        });
-      });
-
+    if (!passoValido(form)) return;
+    if (passo < PASSOS.length - 1) {
+      irPara(form, passo + 1);
       return;
     }
 
@@ -220,6 +239,7 @@ export function Formulario() {
       desafio: (form.elements.namedItem("desafio") as HTMLSelectElement).value,
       comoConheceu: (form.elements.namedItem("comoConheceu") as HTMLSelectElement).value,
       lgpd: true,
+      conta: lerConta(),
       [CAMPO_ISCA]: (form.elements.namedItem(CAMPO_ISCA) as HTMLInputElement).value,
     };
 
@@ -233,6 +253,7 @@ export function Formulario() {
       if (res.ok) {
         convertedRef.current = true;
         const result = await res.json().catch(() => null);
+        guardarConta(null);
         guardarSolicitacao(result?.solicitacao_id, "home");
         setStatus("sent");
 
@@ -292,6 +313,7 @@ export function Formulario() {
             <form
   ref={formRef}
   id="diagnostico"
+  noValidate
   onSubmit={handleSubmit}
   onFocusCapture={(e) => {
     if (
@@ -348,6 +370,93 @@ export function Formulario() {
   className="relative space-y-4 text-left"
 >
               <CampoIsca />
+              <ContaAnexada />
+              <PassosFormulario passo={passo} total={PASSOS.length} titulo={PASSOS[passo]} />
+
+              <div data-passo={0} hidden={passo !== 0} className="space-y-4">
+              <div>
+                <select
+                  name="desafio"
+                  required
+                  defaultValue=""
+                  className={selectClass}
+                  style={selectStyle}
+                >
+                  <option value="" disabled>O que mais trava suas vendas hoje? *</option>
+                  {desafioOptions.map((opt) => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <select
+                  name="setor"
+                  required
+                  defaultValue=""
+                  className={selectClass}
+                  style={selectStyle}
+                >
+                  <option value="" disabled>Setor da indústria *</option>
+                  {setorOptions.map((opt) => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+              </div>
+
+              <div data-passo={1} hidden={passo !== 1} className="space-y-4">
+              <div>
+                <input
+                  type="text"
+                  name="empresa"
+                  required
+                  placeholder="Nome da empresa *"
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <input
+                  type="text"
+                  name="site"
+                  placeholder="Site da empresa (opcional)"
+                  onChange={() => {
+                    if (errors.site) setErrors((p) => ({ ...p, site: "" }));
+                  }}
+                  className={inputClass}
+                />
+                {errors.site && <p className={errorClass}>{errors.site}</p>}
+              </div>
+              <div>
+                <select
+                  name="faturamento"
+                  required
+                  defaultValue=""
+                  className={selectClass}
+                  style={selectStyle}
+                >
+                  <option value="" disabled>Faturamento anual da empresa *</option>
+                  {faturamentoOptions.map((opt) => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <select
+                  name="funcionarios"
+                  required
+                  defaultValue=""
+                  className={selectClass}
+                  style={selectStyle}
+                >
+                  <option value="" disabled>Quantidade de funcionários *</option>
+                  {funcionariosOptions.map((opt) => (
+                    <option key={opt} value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+              </div>
+
+              <div data-passo={2} hidden={passo !== 2} className="space-y-4">
               <div>
                 <input
                   type="text"
@@ -357,7 +466,6 @@ export function Formulario() {
                   className={inputClass}
                 />
               </div>
-
               <div>
                 <input
                   type="tel"
@@ -373,7 +481,6 @@ export function Formulario() {
                 />
                 {errors.telefone && <p className={errorClass}>{errors.telefone}</p>}
               </div>
-
               <div>
                 <input
                   type="email"
@@ -387,90 +494,6 @@ export function Formulario() {
                 />
                 {errors.email && <p className={errorClass}>{errors.email}</p>}
               </div>
-
-              <div>
-                <input
-                  type="text"
-                  name="empresa"
-                  required
-                  placeholder="Nome da empresa *"
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <input
-                  type="text"
-                  name="site"
-                  placeholder="Site da empresa (opcional)"
-                  onChange={() => {
-                    if (errors.site) setErrors((p) => ({ ...p, site: "" }));
-                  }}
-                  className={inputClass}
-                />
-                {errors.site && <p className={errorClass}>{errors.site}</p>}
-              </div>
-
-              <div>
-                <select
-                  name="setor"
-                  required
-                  defaultValue=""
-                  className={selectClass}
-                  style={selectStyle}
-                >
-                  <option value="" disabled>Setor da indústria *</option>
-                  {setorOptions.map((opt) => (
-                    <option key={opt} value={opt}>{opt}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <select
-                  name="faturamento"
-                  required
-                  defaultValue=""
-                  className={selectClass}
-                  style={selectStyle}
-                >
-                  <option value="" disabled>Faturamento anual da empresa *</option>
-                  {faturamentoOptions.map((opt) => (
-                    <option key={opt} value={opt}>{opt}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <select
-                  name="funcionarios"
-                  required
-                  defaultValue=""
-                  className={selectClass}
-                  style={selectStyle}
-                >
-                  <option value="" disabled>Quantidade de funcionários *</option>
-                  {funcionariosOptions.map((opt) => (
-                    <option key={opt} value={opt}>{opt}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <select
-                  name="desafio"
-                  required
-                  defaultValue=""
-                  className={selectClass}
-                  style={selectStyle}
-                >
-                  <option value="" disabled>O que mais trava suas vendas hoje? *</option>
-                  {desafioOptions.map((opt) => (
-                    <option key={opt} value={opt}>{opt}</option>
-                  ))}
-                </select>
-              </div>
-
               <div>
                 <select
                   name="comoConheceu"
@@ -485,7 +508,6 @@ export function Formulario() {
                   ))}
                 </select>
               </div>
-
               <div className="pt-2">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
@@ -509,15 +531,26 @@ export function Formulario() {
                 </label>
                 {errors.lgpd && <p className={errorClass}>{errors.lgpd}</p>}
               </div>
+              </div>
 
               <div className="pt-3">
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full bg-navy text-white text-sm font-semibold px-8 py-4 rounded-full hover:bg-white hover:text-navy border-2 border-navy transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-navy text-white text-sm font-semibold px-8 py-4 rounded-full cursor-pointer hover:bg-white hover:text-navy border-2 border-navy transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {status === "sending" ? "Enviando..." : "Quero o Diagnóstico"}
+                  {passo < PASSOS.length - 1 ? "Continuar" : status === "sending" ? "Enviando..." : "Quero o Diagnóstico"}
                 </button>
+                {passo > 0 && (
+                  <button
+                    type="button"
+                    disabled={status === "sending"}
+                    onClick={() => formRef.current && irPara(formRef.current, passo - 1)}
+                    className="mt-3 min-h-11 w-full cursor-pointer text-sm font-semibold text-navy/70 underline underline-offset-4 hover:text-navy"
+                  >
+                    Voltar
+                  </button>
+                )}
               </div>
 
               {status === "error" && (

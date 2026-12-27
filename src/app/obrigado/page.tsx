@@ -63,7 +63,7 @@ export default function ObrigadoPage() {
           </p>
 
           <p>
-            Continuo trabalhando com empresas brasileiras. Nos últimos dez
+            Continuo trabalhando com empresas brasileiras. Nos últimos 13
             anos, construí minha carreira em marketing e vendas. Nos projetos
             com indústrias, meu trabalho passou por captação de clientes,
             atendimento, implantação de CRM, playbook e acompanhamento da

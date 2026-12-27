@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getVariante, normalizar, validar } from "@/lib/diagnostico";
 import { CAMPO_ISCA } from "@/components/CampoIsca";
+import { situacaoComConta } from "@/lib/conta";
 import { dataEntrada, enviarPlanilha } from "@/lib/planilha";
 import { randomUUID } from "node:crypto";
 
@@ -40,7 +41,7 @@ export async function POST(request: Request) {
       interesse_confirmado: "pendente",
       formulario: "diagnostico_lp",
       nome: data.nome, telefone: data.telefone.replace(/\D/g, ""), email: data.email,
-      empresa: data.empresa, setor: data.setor, desafio: data.desafio,
+      empresa: data.empresa, setor: data.setor, desafio: situacaoComConta(data.desafio, body.conta),
       papel_comercial: data.papelComercial, pessoas_vendas: data.equipeComercial,
       cluster,
     });

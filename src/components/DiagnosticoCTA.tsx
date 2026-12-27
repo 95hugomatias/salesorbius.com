@@ -10,7 +10,7 @@ const itens = [
         <path d="M9 5v4l2.5 2.5" stroke="#E05718" strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
-    text: "30 minutos. Sem apresentação genérica, sem pitch de vendas.",
+    text: "45 minutos. Sem apresentação genérica, sem pitch de vendas.",
   },
   {
     icon: (
@@ -44,7 +44,7 @@ export function DiagnosticoCTA() {
       <div className="mx-auto max-w-[680px] px-6 text-center">
         <AnimatedSection>
           <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.2] text-white mb-4">
-            Bora conversar 30 minutos sobre a{" "}
+            Bora conversar 45 minutos sobre a{" "}
             <em className="italic font-bold">operação comercial</em> da sua
             indústria?
           </h2>

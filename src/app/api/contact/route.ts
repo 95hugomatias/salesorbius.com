@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { CAMPO_ISCA } from "@/components/CampoIsca";
+import { situacaoComConta } from "@/lib/conta";
 import { dataEntrada, enviarPlanilha } from "@/lib/planilha";
 
 export const runtime = "nodejs";
@@ -62,7 +63,8 @@ export async function POST(request: Request) {
         formulario: "home",
         nome, telefone: phoneDigits, email, empresa,
         site: site || "",
-        setor, faturamento, funcionarios, desafio,
+        setor, faturamento, funcionarios,
+        desafio: situacaoComConta(desafio, body.conta),
         como_conheceu: comoConheceu,
       });
     } catch (error) {

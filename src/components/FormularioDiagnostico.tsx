@@ -3,7 +3,16 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CAMPOS, DORES, EQUIPES, PAPEIS, normalizar, validar, type Campo, type DadosDiagnostico, type Erros, type Variante } from "@/lib/diagnostico";
 import { guardarSolicitacao } from "@/lib/solicitacao";
+import { guardarConta, lerConta } from "@/lib/conta";
 import { CAMPO_ISCA, CampoIsca } from "./CampoIsca";
+import { ContaAnexada } from "./ContaAnexada";
+import { PassosFormulario } from "./PassosFormulario";
+
+const PASSOS: { titulo: string; campos: Campo[] }[] = [
+  { titulo: "Seu comercial hoje", campos: ["desafio", "equipeComercial", "papelComercial"] },
+  { titulo: "Sua indústria", campos: ["setor", "empresa"] },
+  { titulo: "Para onde respondemos", campos: ["nome", "telefone", "email", "lgpd"] },
+];
 
 type Evento = "form_view" | "form_start" | "form_progress" | "form_error" | "form_submit_attempt" | "generate_lead";
 function track(event: Evento, cluster: string, extra: Record<string, unknown> = {}) {
@@ -48,6 +57,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [passo, setPasso] = useState(0);
 
   useEffect(() => {
     const element = formRef.current;
@@ -89,22 +99,38 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
     if (target instanceof HTMLSelectElement || target.type === "checkbox") progress(target);
   }
 
+  function irPara(form: HTMLFormElement, destino: number) {
+    setPasso(destino);
+    setMessage("");
+    requestAnimationFrame(() => {
+      form.querySelector<HTMLElement>(`[data-passo="${destino}"] :is(input, select)`)?.focus();
+    });
+  }
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current || converted.current) return;
     start();
-    track("form_submit_attempt", variante.slug);
     const form = event.currentTarget;
     const data = ler(form);
-    const validation = validar(data);
+    const ultimo = passo === PASSOS.length - 1;
+    if (ultimo) track("form_submit_attempt", variante.slug);
+    // Cada passo é conferido antes de avançar, então só os campos da tela podem ter erro.
+    const campos = PASSOS[passo].campos;
+    const todos = validar(data);
+    const validation: Erros = Object.fromEntries(campos.filter(key => todos[key]).map(key => [key, todos[key]]));
     setErrors(validation);
     setMessage("");
-    const firstError = CAMPOS.find(key => validation[key]);
+    const firstError = campos.find(key => validation[key]);
     if (firstError) {
-      setMessage("Confira os campos indicados abaixo para enviar sua solicitação.");
+      setMessage("Confira os campos indicados abaixo para continuar.");
       track("form_error", variante.slug, { error_type: "validation", field_name: firstError });
       const field = form.elements.namedItem(firstError);
       if (field instanceof HTMLElement) field.focus();
+      return;
+    }
+    if (!ultimo) {
+      irPara(form, passo + 1);
       return;
     }
     locked.current = true;
@@ -112,7 +138,7 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
     try {
       const response = await fetch("/api/diagnostico", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, [CAMPO_ISCA]: new FormData(form).get(CAMPO_ISCA), cluster: variante.slug, atribuicao: atribuicao() }),
+        body: JSON.stringify({ ...data, [CAMPO_ISCA]: new FormData(form).get(CAMPO_ISCA), cluster: variante.slug, atribuicao: atribuicao(), conta: lerConta() }),
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.success !== true) {
@@ -121,11 +147,14 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
           const safeErrors: Erros = {};
           for (const key of CAMPOS) if (typeof result.errors[key] === "string") safeErrors[key] = result.errors[key];
           setErrors(safeErrors);
+          const comErro = PASSOS.findIndex(({ campos }) => campos.some(key => safeErrors[key]));
+          if (comErro >= 0) setPasso(comErro);
         }
         track("form_error", variante.slug, { error_type: "api", http_status: response.status });
         return;
       }
       // Guarda os dados necessários para confirmar o interesse na página de obrigado.
+      guardarConta(null);
       guardarSolicitacao(result.solicitacao_id, variante.slug);
       converted.current = true;
       setSent(true);
@@ -160,29 +189,36 @@ export function FormularioDiagnostico({ variante }: { variante: Variante }) {
     <form ref={formRef} noValidate onSubmit={handleSubmit} onChange={event => change(event.target)} onBlur={event => progress(event.target)} className="relative space-y-8" aria-busy={sending}>
       <CampoIsca />
       <p className="text-sm text-[#505867]">Os campos com * são obrigatórios.</p>
-      <fieldset disabled={sending} className="space-y-5 disabled:opacity-70">
-        <legend className="mb-5 text-xl font-semibold">Etapa inicial</legend>
+      <ContaAnexada />
+      <PassosFormulario passo={passo} total={PASSOS.length} titulo={PASSOS[passo].titulo} />
+      <fieldset data-passo={0} hidden={passo !== 0} disabled={sending} className="space-y-5 disabled:opacity-70">
+        <legend className="sr-only">{PASSOS[0].titulo}</legend>
+        {variante.dor && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">A resposta já vem sugerida. Confira e ajuste para refletir a situação da sua empresa.</p>}
+        {select("desafio", "Qual situação mais se aproxima do comercial hoje?", DORES, variante.dor)}
+        {select("equipeComercial", "Quantas pessoas atuam diretamente em vendas?", EQUIPES)}
+        {select("papelComercial", "Seu papel no comercial", PAPEIS)}
+      </fieldset>
+      <fieldset data-passo={1} hidden={passo !== 1} disabled={sending} className="space-y-5 disabled:opacity-70">
+        <legend className="sr-only">{PASSOS[1].titulo}</legend>
+        {variante.setor && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">A resposta já vem sugerida. Confira e ajuste para refletir a situação da sua empresa.</p>}
+        <div><label htmlFor="diagnostico-setor" className="font-medium">Setor da indústria *</label><input {...accessibility("setor")} className={input} defaultValue={variante.setor || ""} placeholder="Ex.: metalurgia, alimentos, equipamentos" maxLength={160} required />{error("setor")}</div>
+        <div><label htmlFor="diagnostico-empresa" className="font-medium">Empresa *</label><input {...accessibility("empresa")} className={input} autoComplete="organization" maxLength={160} required />{error("empresa")}</div>
+      </fieldset>
+      <fieldset data-passo={2} hidden={passo !== 2} disabled={sending} className="space-y-5 disabled:opacity-70">
+        <legend className="sr-only">{PASSOS[2].titulo}</legend>
+        <div><label htmlFor="diagnostico-nome" className="font-medium">Nome *</label><input {...accessibility("nome")} className={input} autoComplete="name" maxLength={160} required />{error("nome")}</div>
         <div className="grid gap-5 sm:grid-cols-2">
-          <div><label htmlFor="diagnostico-nome" className="font-medium">Nome *</label><input {...accessibility("nome")} className={input} autoComplete="name" maxLength={160} required />{error("nome")}</div>
-          <div><label htmlFor="diagnostico-empresa" className="font-medium">Empresa *</label><input {...accessibility("empresa")} className={input} autoComplete="organization" maxLength={160} required />{error("empresa")}</div>
           <div><label htmlFor="diagnostico-telefone" className="font-medium">WhatsApp *</label><input {...accessibility("telefone")} className={input} type="tel" autoComplete="tel-national" inputMode="tel" placeholder="DDD + número" maxLength={24} required />{error("telefone")}</div>
           <div><label htmlFor="diagnostico-email" className="font-medium">E-mail <span className="font-normal text-[#505867]">— opcional</span></label><input {...accessibility("email")} className={input} type="email" autoComplete="email" maxLength={254} />{error("email")}</div>
         </div>
-      </fieldset>
-      <fieldset disabled={sending} className="space-y-5 disabled:opacity-70">
-        <legend className="mb-5 text-xl font-semibold">Sobre o comercial</legend>
-        {(variante.setor || variante.dor) && <p className="rounded-lg bg-[#f4f2ed] p-3 text-sm leading-relaxed text-[#505867]">Algumas respostas estão sugeridas. Confira e ajuste para refletir a situação da sua empresa.</p>}
-        <div><label htmlFor="diagnostico-setor" className="font-medium">Setor da indústria *</label><input {...accessibility("setor")} className={input} defaultValue={variante.setor || ""} placeholder="Ex.: metalurgia, alimentos, equipamentos" maxLength={160} required />{error("setor")}</div>
-        {select("papelComercial", "Seu papel no comercial", PAPEIS)}
-        {select("equipeComercial", "Quantas pessoas atuam diretamente em vendas?", EQUIPES)}
-        {select("desafio", "Qual situação mais se aproxima do comercial hoje?", DORES, variante.dor)}
-      </fieldset>
       <div>
         <label htmlFor="diagnostico-lgpd" className="flex items-start gap-3 text-sm leading-relaxed"><input {...accessibility("lgpd")} type="checkbox" required disabled={sending} className="mt-1 h-5 w-5 shrink-0 accent-[#b83e09]" /><span>Autorizo a Salesorbius a usar os dados informados para avaliar minha solicitação e entrar em contato sobre o diagnóstico. *</span></label>
         {error("lgpd")}
       </div>
+      </fieldset>
       {message && <div role="alert" className="rounded-xl border border-red-700/30 bg-red-50 p-4 text-red-900">{message}</div>}
-      <button type="submit" disabled={sending} className="min-h-12 w-full rounded-full bg-[#b83e09] px-6 py-4 text-base font-semibold text-white transition hover:bg-[#923007] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b83e09] disabled:cursor-wait disabled:opacity-60">{sending ? "Enviando…" : variante.cta}</button>
+      <button type="submit" disabled={sending} className="min-h-12 w-full rounded-full bg-[#b83e09] px-6 py-4 text-base font-semibold text-white transition hover:bg-[#923007] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b83e09] disabled:cursor-wait disabled:opacity-60">{passo < PASSOS.length - 1 ? "Continuar" : sending ? "Enviando…" : variante.cta}</button>
+      {passo > 0 && <button type="button" disabled={sending} onClick={() => formRef.current && irPara(formRef.current, passo - 1)} className="min-h-11 w-full cursor-pointer font-semibold text-[#505867] underline underline-offset-4">Voltar</button>}
       <p className="text-sm leading-relaxed text-[#505867]">Nós respondemos pelo WhatsApp em até 24h. Usamos seus dados para avaliar a solicitação e entrar em contato sobre o diagnóstico.</p>
     </form>
   );

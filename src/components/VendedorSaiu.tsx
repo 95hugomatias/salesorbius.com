@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 
+// O quê, onde fica sem processo, onde fica com processo.
 const BAGAGEM = [
-  "Contatos dos clientes",
-  "Histórico das conversas",
-  "Propostas em aberto",
-  "Próximos retornos",
-  "Quem decide a compra",
-  "Preço combinado",
+  ["Contatos dos clientes", "No celular dele", "No CRM da empresa"],
+  ["Histórico das conversas", "No WhatsApp dele", "Na ficha de cada cliente"],
+  ["Propostas em aberto", "No email dele", "No funil, com valor e etapa"],
+  ["Próximos retornos", "Na cabeça dele", "Na agenda, com data"],
+  ["Quem decide a compra", "Só ele conhece", "Na ficha de cada cliente"],
+  ["Preço combinado", "Acertado de boca", "Registrado na proposta"],
 ];
 
 export function VendedorSaiu() {
@@ -25,7 +26,7 @@ export function VendedorSaiu() {
           </h2>
           <div className="flex rounded-full bg-black/30 p-1" role="group" aria-label="Cenário do vendedor">
             {[false, true].map((p) => (
-              <button key={String(p)} type="button" aria-pressed={processo === p} onClick={() => { setProcesso(p); setSaiu(false); }}
+              <button key={String(p)} type="button" aria-pressed={processo === p} onClick={() => setProcesso(p)}
                 className={`min-h-11 cursor-pointer rounded-full px-5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffad83] ${processo === p ? "bg-white text-navy" : "text-white/75 hover:text-white"}`}>
                 {p ? "Com processo" : "Sem processo"}
               </button>
@@ -35,14 +36,20 @@ export function VendedorSaiu() {
 
         <div className="grid items-center gap-8 md:grid-cols-[1fr_220px]">
           <ul className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-            {BAGAGEM.map((nome, i) => (
-              <li key={nome} className="relative min-h-24 rounded-xl border-2 border-dashed border-white/20">
+            {BAGAGEM.map(([nome, semProcesso, comProcesso], i) => (
+              <li key={nome} className="relative min-h-28 rounded-xl border-2 border-dashed border-white/20">
                 <span className="absolute inset-0 flex items-center px-4 text-sm text-white/60" aria-hidden={!levou}>
                   {levou ? "Foi junto" : ""}
                 </span>
                 <span aria-hidden={levou} style={{ transitionDelay: levou ? `${250 + i * 90}ms` : "0ms" }}
-                  className={`relative flex h-full min-h-24 items-end rounded-xl bg-white p-4 font-bold leading-tight text-navy transition duration-700 ease-in motion-reduce:transition-none ${levou ? "translate-x-[60vw] rotate-12 opacity-0" : ""}`}>
-                  {nome}
+                  className={`relative flex h-full min-h-28 flex-col justify-between gap-3 rounded-xl p-4 leading-tight text-navy transition duration-700 ease-in motion-reduce:transition-none ${processo ? "bg-white" : "bg-[#ffd9c4]"} ${levou ? "translate-x-[60vw] rotate-12 opacity-0" : ""}`}>
+                  <strong>{nome}</strong>
+                  <span className={`flex items-center gap-2 text-sm font-medium ${processo ? "text-navy/75" : "text-[#8f3006]"}`}>
+                    <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={processo ? "M3 8.5l3.5 3.5L13 4.5" : "M4 4l8 8M12 4l-8 8"} />
+                    </svg>
+                    {processo ? comProcesso : semProcesso}
+                  </span>
                 </span>
               </li>
             ))}
@@ -64,11 +71,13 @@ export function VendedorSaiu() {
         </div>
 
         <p aria-live="polite" className="mt-9 min-h-[4.5em] max-w-[56ch] text-lg leading-relaxed text-white/85 md:min-h-[3em]">
-          {!saiu
-            ? "Tudo isso existe hoje na sua empresa. A pergunta é onde fica guardado. Clique no botão e veja."
-            : processo
+          {processo
+            ? saiu
               ? "Ele saiu, e a informação ficou. CRM preenchido, cadências ativas, leads não somem. O processo é da fábrica, não do vendedor."
-              : "Relacionamentos, contatos e pipeline foram junto. O faturamento sente no trimestre seguinte."}
+              : "Tudo fica registrado na empresa. Clique em “Ele pediu demissão” e veja o que acontece."
+            : saiu
+              ? "Relacionamentos, contatos e pipeline foram junto. O faturamento sente no trimestre seguinte. Agora troque para “Com processo”."
+              : "Tudo fica com o vendedor. Clique em “Ele pediu demissão” e veja o que acontece."}
         </p>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { salesSignalUrl } from "@/lib/sales-signal";
 
 function OrbitalMark({ size = 26 }: { size?: number }) {
   const r = size / 2;
@@ -94,6 +95,15 @@ export function Footer() {
             className="hover:text-white transition-colors duration-300"
           >
             @orbius.co
+          </a>
+
+          <a
+            href={salesSignalUrl("rodape")}
+            target="_blank"
+            rel="noopener"
+            className="hover:text-white transition-colors duration-300"
+          >
+            Sales Signal
           </a>
         </div>
 

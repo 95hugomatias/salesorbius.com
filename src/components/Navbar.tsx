@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { salesSignalUrl } from "@/lib/sales-signal";
 
 const links = [
   { href: "/#sobre", label: "Sobre" },
@@ -89,7 +90,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden lg:flex items-center gap-8 xl:gap-10">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -99,6 +100,14 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={salesSignalUrl("menu")}
+            target="_blank"
+            rel="noopener"
+            className="whitespace-nowrap text-white/70 text-sm font-medium hover:text-white transition-colors duration-300"
+          >
+            Sales Signal
+          </a>
           <Link
             href="/#formulario"
             className="text-white text-sm font-semibold bg-[#E05718] hover:bg-[#c44d14] px-7 py-3 rounded-full transition-all duration-300"
@@ -110,7 +119,7 @@ export function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           aria-label="Menu"
         >
           <svg
@@ -132,7 +141,7 @@ export function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-navy/95 backdrop-blur-md border-t border-white/10 px-6 pb-8 pt-6 flex flex-col gap-5">
+        <div className="lg:hidden bg-navy/95 backdrop-blur-md border-t border-white/10 px-6 pb-8 pt-6 flex flex-col gap-5">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -143,6 +152,15 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
+          <a
+            href={salesSignalUrl("menu")}
+            target="_blank"
+            rel="noopener"
+            onClick={() => setMenuOpen(false)}
+            className="text-white/70 text-sm font-medium hover:text-white transition-colors"
+          >
+            Sales Signal
+          </a>
           <Link
             href="/#formulario"
             onClick={() => setMenuOpen(false)}

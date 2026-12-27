@@ -2164,7 +2164,7 @@ Cada indústria tem o seu tempo, e ninguém sério garante faturamento. O caminh
 
 Volte à sua contagem e some o que os sinais custaram neste ano: o orçamento que ninguém retomou, o vendedor que saiu com a carteira, os meses de fábrica vazia. Compare com o preço da consultoria.
 
-Se deu seis sinais ou mais, leia também sobre [comercial travado](/blog/sinais-comercial-travado) e [vendas perdidas por falta de processo](/blog/industrias-perdem-vendas-sem-processo).
+Contratando ou não, dá para começar nesta semana: liste os orçamentos abertos, veja em que etapa do [funil de vendas](/blog/funil-vendas-industrial) cada um está e ligue para os que estão parados.
 
 ---
 
